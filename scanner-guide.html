@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#F8F9FA]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scanner & Vision Guide | Garage Prime</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="Logo.png">
+    <link rel="apple-touch-icon" href="Logo.png">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Racing+Sans+One&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gpbg: '#F8F9FA',
+                        gporange: '#E64A00',
+                        gpcyan: '#0891B2',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        racing: ['"Racing Sans One"', 'cursive'],
+                        mono: ['"Fira Code"', 'monospace'],
+                    }
+                }
+            }
+        }
+
+        let currentLang = 'de';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-lang]').forEach(el => {
+                if(el.getAttribute('data-lang') === lang) el.classList.remove('hidden');
+                else el.classList.add('hidden');
+            });
+            localStorage.setItem('gp_lang', lang);
+            const btnEn = document.getElementById('btn-en');
+            const btnDe = document.getElementById('btn-de');
+            if (btnEn) btnEn.className = lang === 'en' ? 'text-gray-900 font-bold cursor-pointer' : 'text-gray-400 hover:text-gray-900 transition cursor-pointer';
+            if (btnDe) btnDe.className = lang === 'de' ? 'text-gray-900 font-bold cursor-pointer' : 'text-gray-400 hover:text-gray-900 transition cursor-pointer';
+        }
+
+        function toggleMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+
+        function toggleFAQ(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('.icon');
+            
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                icon.innerHTML = '+';
+                icon.classList.remove('text-orange-600');
+                button.classList.remove('text-orange-600');
+            } else {
+                content.style.maxHeight = content.scrollHeight + 60 + "px";
+                icon.innerHTML = '&minus;';
+                icon.classList.add('text-orange-600');
+                button.classList.add('text-orange-600');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('gp_lang') || 'de';
+            setLanguage(savedLang);
+        });
+    </script>
+</head>
+<body class="text-gray-600 font-sans antialiased overflow-x-hidden w-full selection:bg-orange-100 selection:text-orange-900 bg-[#F8F9FA]">
+
+    <!-- NAVBAR -->
+    <nav class="fixed w-full z-40 bg-white/85 backdrop-blur-md border-b border-gray-200/70 transition-all duration-300 shadow-sm shadow-gray-100/50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="flex items-center gap-2.5 hover:opacity-90 transition">
+                    <img src="Logo.png" alt="Garage Prime Logo" class="w-7 h-7 object-contain rounded-md" onerror="this.style.display='none'">
+                    <span class="font-racing text-xl tracking-wider text-gray-900">GARAGE PRIME</span>
+                </a>
+            </div>
+            <div class="hidden md:flex items-center space-x-7">
+                <a href="index.html" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors" data-lang="en">Home</a>
+                <a href="index.html" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors hidden" data-lang="de">Startseite</a>
+                
+                <a href="story.html" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors" data-lang="en">The Story</a>
+                <a href="story.html" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors hidden" data-lang="de">Die Story</a>
+                
+                <a href="scanner-guide.html" class="text-orange-600 font-semibold text-sm" data-lang="en">Scanner Guide</a>
+                <a href="scanner-guide.html" class="text-orange-600 font-semibold text-sm hidden" data-lang="de">Scanner Guide</a>
+
+                <a href="faq.html" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">FAQ</a>
+                
+                <a href="contact.html" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors" data-lang="en">Contact</a>
+                <a href="contact.html" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors hidden" data-lang="de">Kontakt</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="flex gap-1.5 text-[11px] font-semibold bg-gray-100 px-2.5 py-1 rounded-lg border border-gray-200/80">
+                    <button id="btn-en" onclick="setLanguage('en')" class="transition">EN</button>
+                    <span class="text-gray-300">/</span>
+                    <button id="btn-de" onclick="setLanguage('de')" class="transition">DE</button>
+                </div>
+                <button onclick="toggleMenu()" class="md:hidden text-gray-600 hover:text-gray-900 p-1 focus:outline-none" aria-label="Toggle Navigation">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+        <!-- MOBILE MENU -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white/98 backdrop-blur-xl border-b border-gray-200 absolute w-full left-0 top-16 z-50 flex flex-col items-center py-5 space-y-4 shadow-xl">
+            <a href="index.html" onclick="toggleMenu()" class="text-sm font-medium text-gray-700 hover:text-gray-900" data-lang="en">Home</a>
+            <a href="index.html" onclick="toggleMenu()" class="text-sm font-medium text-gray-700 hover:text-gray-900 hidden" data-lang="de">Startseite</a>
+            <a href="story.html" onclick="toggleMenu()" class="text-sm font-medium text-gray-700 hover:text-gray-900" data-lang="en">The Story</a>
+            <a href="story.html" onclick="toggleMenu()" class="text-sm font-medium text-gray-700 hover:text-gray-900 hidden" data-lang="de">Die Story</a>
+            <a href="scanner-guide.html" onclick="toggleMenu()" class="text-sm font-semibold text-orange-600" data-lang="en">Scanner Guide</a>
+            <a href="scanner-guide.html" onclick="toggleMenu()" class="text-sm font-semibold text-orange-600 hidden" data-lang="de">Scanner Guide</a>
+            <a href="faq.html" onclick="toggleMenu()" class="text-sm font-medium text-gray-700 hover:text-gray-900">FAQ</a>
+            <a href="contact.html" onclick="toggleMenu()" class="text-sm font-medium text-gray-700 hover:text-gray-900" data-lang="en">Contact</a>
+            <a href="contact.html" onclick="toggleMenu()" class="text-sm font-medium text-gray-700 hover:text-gray-900 hidden" data-lang="de">Kontakt</a>
+        </div>
+    </nav>
+
+    <!-- HEADER / HERO -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20 min-h-screen">
+        
+        <div class="text-center mb-12">
+            <span class="text-xs font-mono uppercase tracking-widest text-orange-700 bg-orange-50 border border-orange-200 px-3.5 py-1.5 rounded-full font-semibold inline-block mb-3" data-lang="en">
+                ⚡ Vision & Scanner Guide
+            </span>
+            <span class="text-xs font-mono uppercase tracking-widest text-orange-700 bg-orange-50 border border-orange-200 px-3.5 py-1.5 rounded-full font-semibold inline-block mb-3 hidden" data-lang="de">
+                ⚡ Scanner & KI-Vision Leitfaden
+            </span>
+
+            <h1 class="text-3xl sm:text-5xl font-racing text-gray-900 tracking-tight mb-3 uppercase" data-lang="en">
+                Which Scanner Should You Use?
+            </h1>
+            <h1 class="text-3xl sm:text-5xl font-racing text-gray-900 tracking-tight mb-3 uppercase hidden" data-lang="de">
+                Welcher Scanner für welchen Zweck?
+            </h1>
+
+            <p class="text-sm sm:text-base text-gray-500 max-w-2xl mx-auto leading-relaxed" data-lang="en">
+                From rapid store peg hunting to carded blister matching and full collection unboxings: Garage Prime offers specialized AI scanner engines tailored for every collector situation.
+            </p>
+            <p class="text-sm sm:text-base text-gray-500 max-w-2xl mx-auto leading-relaxed hidden" data-lang="de">
+                Von der schnellen Jagd am Supermarkt-Regal über exaktes Blisterkarten-Matching bis zum Massen-Unboxing: Garage Prime bietet spezialisierte Scanner für jede Sammler-Situation.
+            </p>
+        </div>
+
+        <!-- QUICK DECISION COMPASS -->
+        <div class="mb-14">
+            <div class="flex items-center gap-2.5 mb-6">
+                <span class="w-2.5 h-6 bg-orange-600 rounded-full"></span>
+                <h2 class="text-xl sm:text-2xl font-racing text-gray-900 uppercase tracking-wide" data-lang="en">
+                    Quick Decision Compass
+                </h2>
+                <h2 class="text-xl sm:text-2xl font-racing text-gray-900 uppercase tracking-wide hidden" data-lang="de">
+                    Schneller Entscheidungs-Kompass
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                
+                <!-- CARD 1: STORE / HUNT -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-200/80 shadow-sm flex flex-col justify-between hover:shadow-md hover:border-cyan-300 transition duration-200">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-2xl">📹</span>
+                            <span class="text-[11px] font-mono font-bold uppercase tracking-wider bg-cyan-50 text-cyan-800 border border-cyan-200 px-2.5 py-0.5 rounded-md">
+                                LiteRT NPU
+                            </span>
+                        </div>
+                        <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider block mb-1" data-lang="en">On the Hunt (Store & Flea Market)</span>
+                        <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider block mb-1 hidden" data-lang="de">Unterwegs auf der Jagd (Laden & Flohmarkt)</span>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">Gemma Live Scanner</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4" data-lang="en">
+                            Scanning 10–20 cars quickly on store pegs without tapping a shutter button every time. Identifies models in real-time right inside the live camera stream.
+                        </p>
+                        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4 hidden" data-lang="de">
+                            Schnelles Durchstöbern von 10–20 Autos am Haken oder Wühltisch ohne jedes Mal manuell auszulösen. Erkennt Modelle in Echtzeit direkt im Live-Kamerabild.
+                        </p>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded-xl border border-gray-200 text-xs font-medium text-gray-800 flex items-center justify-between">
+                        <span class="text-cyan-800 font-bold" data-lang="en">👉 Best choice:</span>
+                        <span class="text-cyan-800 font-bold hidden" data-lang="de">👉 Empfehlung:</span>
+                        <span class="font-semibold text-gray-900">Gemma Live Scanner (100% Offline)</span>
+                    </div>
+                </div>
+
+                <!-- CARD 2: CARDED BLISTERS -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-200/80 shadow-sm flex flex-col justify-between hover:shadow-md hover:border-emerald-300 transition duration-200">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-2xl">🏷️</span>
+                            <span class="text-[11px] font-mono font-bold uppercase tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-0.5 rounded-md">
+                                ML-Kit OCR
+                            </span>
+                        </div>
+                        <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider block mb-1" data-lang="en">Carded Blisters (Original Packaging)</span>
+                        <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider block mb-1 hidden" data-lang="de">Originalverpackte Blister-Karten</span>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">Classic OCR Scanner</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4" data-lang="en">
+                            Reads printed model names, toy IDs (e.g. HKG29), and series indexes from the blister card and matches them with high precision against the local Hot Wheels Wiki.
+                        </p>
+                        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4 hidden" data-lang="de">
+                            Liest Modellnamen, Toy-IDs (z. B. HKG29) und Serien-Nummern direkt von der Karte ab und gleicht sie hochpräzise mit dem integrierten Hot-Wheels-Wiki ab.
+                        </p>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded-xl border border-gray-200 text-xs font-medium text-gray-800 flex items-center justify-between">
+                        <span class="text-emerald-800 font-bold" data-lang="en">👉 Best choice:</span>
+                        <span class="text-emerald-800 font-bold hidden" data-lang="de">👉 Empfehlung:</span>
+                        <span class="font-semibold text-gray-900">Classic OCR Scanner</span>
+                    </div>
+                </div>
+
+                <!-- CARD 3: BULK / UNBOXING -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-200/80 shadow-sm flex flex-col justify-between hover:shadow-md hover:border-orange-300 transition duration-200">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-2xl">📦</span>
+                            <span class="text-[11px] font-mono font-bold uppercase tracking-wider bg-orange-50 text-orange-800 border border-orange-200 px-2.5 py-0.5 rounded-md">
+                                Batch Queue
+                            </span>
+                        </div>
+                        <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider block mb-1" data-lang="en">Big Mail Days & Unboxing Sessions</span>
+                        <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider block mb-1 hidden" data-lang="de">Große Pakete & Unboxing-Sessions</span>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">Batch Multi-Shot Scanner</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4" data-lang="en">
+                            Snap 20 to 50 cars in rapid succession without waiting. The AI processes the entire photo queue sequentially in the background while you keep unboxing.
+                        </p>
+                        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4 hidden" data-lang="de">
+                            20 bis 50 Autos rasant hintereinander abfotografieren, ohne dazwischen zu warten. Die KI analysiert alle Fotos im Hintergrund, während du weiter auspackst.
+                        </p>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded-xl border border-gray-200 text-xs font-medium text-gray-800 flex items-center justify-between">
+                        <span class="text-orange-800 font-bold" data-lang="en">👉 Best choice:</span>
+                        <span class="text-orange-800 font-bold hidden" data-lang="de">👉 Empfehlung:</span>
+                        <span class="font-semibold text-gray-900">Batch Multi-Shot Capture</span>
+                    </div>
+                </div>
+
+                <!-- CARD 4: VITRINE / LOOSE & AI ART -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-200/80 shadow-sm flex flex-col justify-between hover:shadow-md hover:border-purple-300 transition duration-200">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-2xl">🎨</span>
+                            <span class="text-[11px] font-mono font-bold uppercase tracking-wider bg-purple-50 text-purple-800 border border-purple-200 px-2.5 py-0.5 rounded-md">
+                                Cloud Vision
+                            </span>
+                        </div>
+                        <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider block mb-1" data-lang="en">Loose Cars, Display Cases & AI Art</span>
+                        <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider block mb-1 hidden" data-lang="de">Vitrinen-Autos, lose Modelle & AI Art</span>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">Camera / Gallery Snapshot</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4" data-lang="en">
+                            Maximum photo resolution for high-detail paint and wheel analysis. Allows generating unique custom AI garage artwork banners for your showcase.
+                        </p>
+                        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4 hidden" data-lang="de">
+                            Maximale Foto-Auflösung für detaillierte Lackierungs- und Felgen-Analysen. Ermöglicht die automatische Generierung stylischer AI-Artwork-Banner für deine Garage.
+                        </p>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded-xl border border-gray-200 text-xs font-medium text-gray-800 flex items-center justify-between">
+                        <span class="text-purple-800 font-bold" data-lang="en">👉 Best choice:</span>
+                        <span class="text-purple-800 font-bold hidden" data-lang="de">👉 Empfehlung:</span>
+                        <span class="font-semibold text-gray-900">Single Camera / Gallery</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- NEW: LIVE CLASS TRACKING HUD & SMART CANDIDATE CARDS -->
+        <div class="mb-14 bg-white p-7 sm:p-9 rounded-3xl border border-cyan-200/80 shadow-sm">
+            <div class="flex items-center gap-2.5 mb-3">
+                <span class="px-2.5 py-1 rounded-md bg-cyan-50 text-cyan-800 border border-cyan-200 font-mono text-xs font-bold uppercase tracking-wider">NEW • VISION HUD v2</span>
+                <span class="text-xl">🎯</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-racing text-gray-900 uppercase tracking-wide mb-2" data-lang="en">
+                Real-Time Class Tracking HUD & Smart Candidate Cards
+            </h2>
+            <h2 class="text-xl sm:text-2xl font-racing text-gray-900 uppercase tracking-wide mb-2 hidden" data-lang="de">
+                Echtzeit-Klassen-HUD & Intelligente Trefferkarten
+            </h2>
+            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-6" data-lang="en">
+                The camera viewfinder HUD and result cards have been completely upgraded to give you instant visual feedback while scanning store pegs or flea market tables:
+            </p>
+            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-6 hidden" data-lang="de">
+                Das Kamera-Sucher-HUD und die Vorschlagskarten wurden umfassend erweitert, damit du am Verkaufsregal oder auf dem Flohmarkt in Sekundenbruchteilen alle wichtigen Details erkennst:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                <div class="p-4 rounded-2xl bg-gray-50 border border-gray-200/80">
+                    <div class="font-bold text-gray-900 text-sm mb-1.5" data-lang="en">🎯 Color-Coded Reticle HUD</div>
+                    <div class="font-bold text-gray-900 text-sm mb-1.5 hidden" data-lang="de">🎯 Farbcodiertes Sucher-HUD</div>
+                    <p class="text-gray-600 leading-relaxed" data-lang="en">
+                        The viewfinder corner brackets light up dynamically as soon as a packaging class is detected: <strong class="text-cyan-700">✦ MAINLINE</strong> (Cyan), <strong class="text-gray-700">✦ SILVER SERIES</strong> (Silver), <strong class="text-amber-600">✦ PREMIUM</strong> (Gold), or <strong class="text-orange-600">✦ TREASURE HUNT</strong> (Orange).
+                    </p>
+                    <p class="text-gray-600 leading-relaxed hidden" data-lang="de">
+                        Die Eck-Klammern des Kamera-Suchers leuchten sofort in der erkannten Fahrzeugklasse auf: <strong class="text-cyan-700">✦ MAINLINE</strong> (Cyan), <strong class="text-gray-700">✦ SILVER SERIES</strong> (Silber), <strong class="text-amber-600">✦ PREMIUM</strong> (Gold) oder <strong class="text-orange-600">✦ TREASURE HUNT</strong> (Orange).
+                    </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-gray-50 border border-gray-200/80">
+                    <div class="font-bold text-gray-900 text-sm mb-1.5" data-lang="en">🏷️ Ranked Smart Candidate Cards</div>
+                    <div class="font-bold text-gray-900 text-sm mb-1.5 hidden" data-lang="de">🏷️ Intelligente Trefferkarten (#1–#3)</div>
+                    <p class="text-gray-600 leading-relaxed" data-lang="en">
+                        Every scan displays ranked top candidates with live <strong class="text-emerald-700">IN GARAGE</strong> vs. <strong class="text-orange-600">MISSING</strong> badges, rarity pills (<code>★ $TH</code>, <code>🔥 TH</code>, <code>⚡ CHASE</code>), exact <code>Toy-ID</code> (e.g. <code>HKG29</code>), and series set numbers (<code>4/10</code>).
+                    </p>
+                    <p class="text-gray-600 leading-relaxed hidden" data-lang="de">
+                        Jeder Scan zeigt die Top-Treffer mit sofortigem <strong class="text-emerald-700">IN GARAGE</strong> bzw. <strong class="text-orange-600">FEHLT</strong> Status, Rarity-Badges (<code>★ $TH</code>, <code>🔥 TH</code>, <code>⚡ CHASE</code>), exakter <code>Toy-ID</code> (z. B. <code>HKG29</code>) und Set-Nummer (<code>4/10</code>).
+                    </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-gray-50 border border-gray-200/80">
+                    <div class="font-bold text-gray-900 text-sm mb-1.5" data-lang="en">🏕️ 100% Offline Flea Market Mode</div>
+                    <div class="font-bold text-gray-900 text-sm mb-1.5 hidden" data-lang="de">🏕️ 100% Offline Flohmarkt-Modus</div>
+                    <p class="text-gray-600 leading-relaxed" data-lang="en">
+                        No mobile reception in a basement store or convention hall? Combine Gemma Live NPU + local 25,000+ Wiki catalog + offline Duplicate Shield to hunt completely without internet.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed hidden" data-lang="de">
+                        Kein Empfang in der Messehalle oder im Kellerladen? Kombiniere den lokalen Gemma Live NPU-Scanner mit dem On-Device Wiki-Katalog und dem Offline-Duplikatschutz ganz ohne mobiles Internet.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DETAILED COMPARISON TABLE -->
+        <div class="mb-14">
+            <div class="flex items-center gap-2.5 mb-6">
+                <span class="w-2.5 h-6 bg-orange-600 rounded-full"></span>
+                <h2 class="text-xl sm:text-2xl font-racing text-gray-900 uppercase tracking-wide" data-lang="en">
+                    Feature & Technology Matrix
+                </h2>
+                <h2 class="text-xl sm:text-2xl font-racing text-gray-900 uppercase tracking-wide hidden" data-lang="de">
+                    Technologie- & Funktionsmatrix
+                </h2>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-gray-200/80 shadow-sm overflow-x-auto">
+                <table class="w-full text-left text-xs sm:text-sm">
+                    <thead class="bg-gray-50 border-b border-gray-200 text-gray-700 uppercase font-mono text-[11px]">
+                        <tr>
+                            <th class="py-3.5 px-4 font-bold" data-lang="en">Scanner Engine</th>
+                            <th class="py-3.5 px-4 font-bold hidden" data-lang="de">Scanner-Modus</th>
+                            <th class="py-3.5 px-4 font-bold" data-lang="en">Primary Use</th>
+                            <th class="py-3.5 px-4 font-bold hidden" data-lang="de">Haupteinsatz</th>
+                            <th class="py-3.5 px-4 font-bold" data-lang="en">Speed</th>
+                            <th class="py-3.5 px-4 font-bold hidden" data-lang="de">Geschwindigkeit</th>
+                            <th class="py-3.5 px-4 font-bold" data-lang="en">Offline Capable</th>
+                            <th class="py-3.5 px-4 font-bold hidden" data-lang="de">100% Offline</th>
+                            <th class="py-3.5 px-4 font-bold" data-lang="en">Carded vs. Loose</th>
+                            <th class="py-3.5 px-4 font-bold hidden" data-lang="de">Karten vs. Lose</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr class="hover:bg-gray-50/70 transition">
+                            <td class="py-3.5 px-4 font-bold text-gray-900 flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-cyan-600"></span> Gemma Live Scanner
+                            </td>
+                            <td class="py-3.5 px-4 text-gray-600" data-lang="en">In-Store Peg Hunting</td>
+                            <td class="py-3.5 px-4 text-gray-600 hidden" data-lang="de">Jagd im Supermarkt / Flohmarkt</td>
+                            <td class="py-3.5 px-4 font-semibold text-emerald-800">⚡ Instant (Live Stream)</td>
+                            <td class="py-3.5 px-4 font-semibold text-emerald-800">✅ Yes (No Data Needed)</td>
+                            <td class="py-3.5 px-4 text-gray-600" data-lang="en">Both (Carded & Loose)</td>
+                            <td class="py-3.5 px-4 text-gray-600 hidden" data-lang="de">Beides (Karte & Lose)</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50/70 transition">
+                            <td class="py-3.5 px-4 font-bold text-gray-900 flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-emerald-600"></span> Classic OCR Scanner
+                            </td>
+                            <td class="py-3.5 px-4 text-gray-600" data-lang="en">Blister Card Text Extraction</td>
+                            <td class="py-3.5 px-4 text-gray-600 hidden" data-lang="de">Text-Abgleich von Blisterkarten</td>
+                            <td class="py-3.5 px-4 font-semibold text-emerald-800">⚡ &lt; 0.5s</td>
+                            <td class="py-3.5 px-4 font-semibold text-emerald-800">✅ Yes (Local Wiki DB)</td>
+                            <td class="py-3.5 px-4 text-gray-600" data-lang="en">Only Carded (Needs Text)</td>
+                            <td class="py-3.5 px-4 text-gray-600 hidden" data-lang="de">Nur Karten (Benötigt Text)</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50/70 transition">
+                            <td class="py-3.5 px-4 font-bold text-gray-900 flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-orange-600"></span> Batch Multi-Shot
+                            </td>
+                            <td class="py-3.5 px-4 text-gray-600" data-lang="en">Mass Unboxing & Bulk Add</td>
+                            <td class="py-3.5 px-4 text-gray-600 hidden" data-lang="de">Ganze Kisten & Sammlungs-Upload</td>
+                            <td class="py-3.5 px-4 font-semibold text-orange-800">⚡ Fast Capture / Async Queue</td>
+                            <td class="py-3.5 px-4 font-semibold text-emerald-800">✅ Yes (On-Device Queue)</td>
+                            <td class="py-3.5 px-4 text-gray-600" data-lang="en">Both (Carded & Loose)</td>
+                            <td class="py-3.5 px-4 text-gray-600 hidden" data-lang="de">Beides (Karte & Lose)</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50/70 transition">
+                            <td class="py-3.5 px-4 font-bold text-gray-900 flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-purple-600"></span> Camera / Gallery
+                            </td>
+                            <td class="py-3.5 px-4 text-gray-600" data-lang="en">Showcase Cars & AI Artwork</td>
+                            <td class="py-3.5 px-4 text-gray-600 hidden" data-lang="de">Vitrinen-Autos & AI Artwork</td>
+                            <td class="py-3.5 px-4 text-gray-600">⏳ 1–3s (Deep AI Analysis)</td>
+                            <td class="py-3.5 px-4 text-amber-800 font-semibold">🌐 Online (Cloud Vision)</td>
+                            <td class="py-3.5 px-4 text-gray-600" data-lang="en">Both (Carded & Loose)</td>
+                            <td class="py-3.5 px-4 text-gray-600 hidden" data-lang="de">Beides (Karte & Lose)</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50/70 transition">
+                            <td class="py-3.5 px-4 font-bold text-gray-900 flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-blue-600"></span> Gemini Nano
+                            </td>
+                            <td class="py-3.5 px-4 text-gray-600" data-lang="en">Flagship Device AICore LLM</td>
+                            <td class="py-3.5 px-4 text-gray-600 hidden" data-lang="de">System-KI auf Flaggschiff-Geräten</td>
+                            <td class="py-3.5 px-4 font-semibold text-emerald-800">⚡ Instant</td>
+                            <td class="py-3.5 px-4 font-semibold text-emerald-800">✅ Yes (Hardware NPU)</td>
+                            <td class="py-3.5 px-4 text-gray-600" data-lang="en">Both (Carded & Loose)</td>
+                            <td class="py-3.5 px-4 text-gray-600 hidden" data-lang="de">Beides (Karte & Lose)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- AI CONFIGURATION IN PROFILE CALLOUT -->
+        <div class="mb-14 bg-gradient-to-br from-orange-50 via-white to-cyan-50 p-7 sm:p-9 rounded-3xl border border-orange-200/80 shadow-sm">
+            <div class="flex items-center gap-3 mb-3">
+                <span class="text-2xl">⚙️</span>
+                <span class="text-xs font-mono font-bold uppercase tracking-widest text-orange-700 bg-orange-100/80 px-2.5 py-1 rounded-md">
+                    Custom Tuning
+                </span>
+            </div>
+            
+            <h3 class="text-xl sm:text-2xl font-racing text-gray-900 mb-2 uppercase" data-lang="en">
+                AI & Model Management in Your Profile
+            </h3>
+            <h3 class="text-xl sm:text-2xl font-racing text-gray-900 mb-2 uppercase hidden" data-lang="de">
+                KI- & Modell-Management in deinem Profil
+            </h3>
+
+            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed max-w-3xl mb-6" data-lang="en">
+                Did you know that you can configure the on-device AI scanner engines directly inside Garage Prime? You can choose your preferred vision model, benchmark latency on your phone, and manage local storage.
+            </p>
+            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed max-w-3xl mb-6 hidden" data-lang="de">
+                Wusstest du, dass du die On-Device KI-Scanner direkt in der Garage Prime App anpassen kannst? Im Profil findest du Einstellungen zur Modell-Auswahl, Performance-Benchmarks und Speicherbereinigung.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                
+                <div class="bg-white/90 p-4 rounded-xl border border-gray-200 shadow-2xs">
+                    <div class="text-xs font-mono font-bold text-orange-700 mb-1">01. PROFILE MENU</div>
+                    <div class="text-xs text-gray-600" data-lang="en">Open <strong>Profile</strong> in the app bottom bar and tap <strong>"AI & Models"</strong>.</div>
+                    <div class="text-xs text-gray-600 hidden" data-lang="de">Tippe unten auf <strong>Profil</strong> und öffne den Punkt <strong>„KI & Modelle“</strong>.</div>
+                </div>
+
+                <div class="bg-white/90 p-4 rounded-xl border border-gray-200 shadow-2xs">
+                    <div class="text-xs font-mono font-bold text-orange-700 mb-1">02. MODEL DOWNLOAD</div>
+                    <div class="text-xs text-gray-600" data-lang="en">Select between lightweight <em>MobileNet</em> or high-accuracy <em>LiteRT Gemma</em> models.</div>
+                    <div class="text-xs text-gray-600 hidden" data-lang="de">Wähle zwischen dem kompakten <em>MobileNet</em> oder dem hochpräzisen <em>LiteRT Gemma</em>.</div>
+                </div>
+
+                <div class="bg-white/90 p-4 rounded-xl border border-gray-200 shadow-2xs">
+                    <div class="text-xs font-mono font-bold text-orange-700 mb-1">03. BENCHMARK</div>
+                    <div class="text-xs text-gray-600" data-lang="en">Run a live benchmark to test inference speed in milliseconds directly on your phone hardware.</div>
+                    <div class="text-xs text-gray-600 hidden" data-lang="de">Führe einen Live-Test durch, um die Erkennungszeit in Millisekunden auf deinem Gerät zu messen.</div>
+                </div>
+
+                <div class="bg-white/90 p-4 rounded-xl border border-gray-200 shadow-2xs">
+                    <div class="text-xs font-mono font-bold text-orange-700 mb-1">04. CLEAR CACHE</div>
+                    <div class="text-xs text-gray-600" data-lang="en">Free up device storage anytime by clearing temporary vision model and image cache.</div>
+                    <div class="text-xs text-gray-600 hidden" data-lang="de">Gebe Speicherplatz frei, indem du den lokalen Modell- und Bildcache mit einem Klick leerst.</div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 4 GOLDEN RULES FOR BEST RESULTS -->
+        <div class="mb-14">
+            <div class="flex items-center gap-2.5 mb-6">
+                <span class="w-2.5 h-6 bg-orange-600 rounded-full"></span>
+                <h2 class="text-xl sm:text-2xl font-racing text-gray-900 uppercase tracking-wide" data-lang="en">
+                    4 Tips for 100% Accuracy
+                </h2>
+                <h2 class="text-xl sm:text-2xl font-racing text-gray-900 uppercase tracking-wide hidden" data-lang="de">
+                    4 Praxistipps für perfekte Treffer
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                
+                <div class="bg-white p-5 rounded-2xl border border-gray-200/80 shadow-sm">
+                    <div class="text-2xl mb-2">📐</div>
+                    <h4 class="font-bold text-gray-900 text-sm mb-1" data-lang="en">Optimal Distance</h4>
+                    <h4 class="font-bold text-gray-900 text-sm mb-1 hidden" data-lang="de">Optimaler Abstand</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed" data-lang="en">
+                        Hold your camera approx. 15–25 cm away so the car or card nicely fills the viewfinder frame.
+                    </p>
+                    <p class="text-xs text-gray-500 leading-relaxed hidden" data-lang="de">
+                        Halte die Kamera ca. 15–25 cm entfernt, sodass das Modell den Sucher gut ausfüllt.
+                    </p>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-gray-200/80 shadow-sm">
+                    <div class="text-2xl mb-2">✨</div>
+                    <h4 class="font-bold text-gray-900 text-sm mb-1" data-lang="en">Avoid Plastic Glare</h4>
+                    <h4 class="font-bold text-gray-900 text-sm mb-1 hidden" data-lang="de">Spiegelungen vermeiden</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed" data-lang="en">
+                        Tilt the phone slightly when scanning blister cards to avoid store ceiling light reflections.
+                    </p>
+                    <p class="text-xs text-gray-500 leading-relaxed hidden" data-lang="de">
+                        Kippe das Handy bei Blistern leicht, um Deckenlicht-Reflexionen auf dem Plastik zu umgehen.
+                    </p>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-gray-200/80 shadow-sm">
+                    <div class="text-2xl mb-2">☀️</div>
+                    <h4 class="font-bold text-gray-900 text-sm mb-1" data-lang="en">Good Ambient Light</h4>
+                    <h4 class="font-bold text-gray-900 text-sm mb-1 hidden" data-lang="de">Gute Beleuchtung</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed" data-lang="en">
+                        Decent lighting dramatically accelerates on-device neural inference and eliminates motion blur.
+                    </p>
+                    <p class="text-xs text-gray-500 leading-relaxed hidden" data-lang="de">
+                        Helles Licht beschleunigt die On-Device Erkennung spürbar und verhindert Bewegungsunschärfe.
+                    </p>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-gray-200/80 shadow-sm">
+                    <div class="text-2xl mb-2">🏎️</div>
+                    <h4 class="font-bold text-gray-900 text-sm mb-1" data-lang="en">45° Front Angle</h4>
+                    <h4 class="font-bold text-gray-900 text-sm mb-1 hidden" data-lang="de">45°-Winkel bei losen Autos</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed" data-lang="en">
+                        For loose cars without packaging, an angled three-quarter view shows the highest number of features.
+                    </p>
+                    <p class="text-xs text-gray-500 leading-relaxed hidden" data-lang="de">
+                        Bei ausgepackten Autos zeigt die Dreiviertel-Ansicht von schräg vorne die meisten Erkennungsmerkmale.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- FAQ ACCORDION -->
+        <div class="mb-14">
+            <div class="flex items-center gap-2.5 mb-6">
+                <span class="w-2.5 h-6 bg-orange-600 rounded-full"></span>
+                <h2 class="text-xl sm:text-2xl font-racing text-gray-900 uppercase tracking-wide" data-lang="en">
+                    Frequently Asked Questions
+                </h2>
+                <h2 class="text-xl sm:text-2xl font-racing text-gray-900 uppercase tracking-wide hidden" data-lang="de">
+                    Häufige Fragen zu den Scannern
+                </h2>
+            </div>
+
+            <div class="space-y-3">
+                
+                <!-- Q1 -->
+                <div class="faq-item bg-white border border-gray-200/80 rounded-2xl overflow-hidden shadow-sm">
+                    <button class="w-full text-left p-4.5 sm:p-5 font-bold text-gray-900 flex justify-between items-center transition focus:outline-none" onclick="toggleFAQ(this)">
+                        <span class="flex items-center gap-3">
+                            <span class="w-6 h-6 rounded-md bg-orange-50 text-orange-800 flex items-center justify-center text-xs shrink-0 font-mono">01</span>
+                            <span data-lang="en">Why didn't a loose car match immediately on the first try?</span>
+                            <span data-lang="de" class="hidden">Warum wurde ein loses Auto nicht sofort beim ersten Versuch erkannt?</span>
+                        </span>
+                        <span class="icon text-xl font-bold text-gray-400 shrink-0 ml-4">+</span>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out px-5">
+                        <p class="text-sm text-gray-600 pb-5 leading-relaxed" data-lang="en">
+                            Some Hot Wheels castings have dozens of subtle color, wheel, and tampo variations across different release years. If a quick live scan is unsure, switch to the <strong>Single Camera (Deep Snapshot)</strong> mode or refine the year in the car details editor.
+                        </p>
+                        <p class="text-sm text-gray-600 pb-5 leading-relaxed hidden" data-lang="de">
+                            Manche Hot-Wheels-Modelle existieren in Dutzenden feinen Farb- und Felgenvarianten. Wenn der Live-Scanner unsicher ist, wechsle einfach auf den <strong>Einzel-Kamera (Deep Snapshot)</strong> Modus oder passe das Erscheinungsjahr im Modell-Editor an.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="faq-item bg-white border border-gray-200/80 rounded-2xl overflow-hidden shadow-sm">
+                    <button class="w-full text-left p-4.5 sm:p-5 font-bold text-gray-900 flex justify-between items-center transition focus:outline-none" onclick="toggleFAQ(this)">
+                        <span class="flex items-center gap-3">
+                            <span class="w-6 h-6 rounded-md bg-orange-50 text-orange-800 flex items-center justify-center text-xs shrink-0 font-mono">02</span>
+                            <span data-lang="en">Do I need an active internet connection for the Live Scanner?</span>
+                            <span data-lang="de" class="hidden">Brauche ich für den Live-Scanner eine aktive Internetverbindung?</span>
+                        </span>
+                        <span class="icon text-xl font-bold text-gray-400 shrink-0 ml-4">+</span>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out px-5">
+                        <p class="text-sm text-gray-600 pb-5 leading-relaxed" data-lang="en">
+                            No! The Gemma Live Scanner runs 100% on your device hardware using LiteRT neural inference. It uses zero mobile data and works perfectly in basement shops or flea markets with poor reception.
+                        </p>
+                        <p class="text-sm text-gray-600 pb-5 leading-relaxed hidden" data-lang="de">
+                            Nein! Der Gemma Live Scanner läuft zu 100% lokal auf der Hardware deines Smartphones via LiteRT. Er verbraucht kein mobiles Datenvolumen und funktioniert auch in Kellern oder auf Flohmärkten ohne Empfang.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="faq-item bg-white border border-gray-200/80 rounded-2xl overflow-hidden shadow-sm">
+                    <button class="w-full text-left p-4.5 sm:p-5 font-bold text-gray-900 flex justify-between items-center transition focus:outline-none" onclick="toggleFAQ(this)">
+                        <span class="flex items-center gap-3">
+                            <span class="w-6 h-6 rounded-md bg-orange-50 text-orange-800 flex items-center justify-center text-xs shrink-0 font-mono">03</span>
+                            <span data-lang="en">How does the "Already Owned" duplicate warning work?</span>
+                            <span data-lang="de" class="hidden">Wie funktioniert die „Bereits in Sammlung“-Warnung beim Scannen?</span>
+                        </span>
+                        <span class="icon text-xl font-bold text-gray-400 shrink-0 ml-4">+</span>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out px-5">
+                        <p class="text-sm text-gray-600 pb-5 leading-relaxed" data-lang="en">
+                            Every time a car is identified, Garage Prime cross-checks your personal garage inventory in real time. If you already have that exact model in your collection, a warning banner appears to prevent accidental duplicate purchases.
+                        </p>
+                        <p class="text-sm text-gray-600 pb-5 leading-relaxed hidden" data-lang="de">
+                            Sobald ein Auto identifiziert wird, gleicht Garage Prime das Modell in Echtzeit mit deiner persönlichen Garage ab. Besitzt du das Fahrzeug bereits, wird sofort ein Warnhinweis eingeblendet, um versehentliche Doppelkäufe zu vermeiden.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- STILL HAVE QUESTIONS / CONTACT -->
+        <div class="bg-white p-8 rounded-3xl border border-gray-200/80 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div>
+                <span class="text-xs font-mono uppercase tracking-widest text-orange-600 font-semibold mb-1 block" data-lang="en">Collector Feedback</span>
+                <span class="text-xs font-mono uppercase tracking-widest text-orange-600 font-semibold mb-1 block hidden" data-lang="de">Sammler Feedback</span>
+                <h3 class="text-xl font-bold text-gray-900 mb-1" data-lang="en">Have a question or model feedback?</h3>
+                <h3 class="text-xl font-bold text-gray-900 mb-1 hidden" data-lang="de">Hast du Feedback zu einem Modell oder Scanner?</h3>
+                <p class="text-xs text-gray-500" data-lang="en">Your feedback helps us continuously fine-tune vision models and catalog matching.</p>
+                <p class="text-xs text-gray-500 hidden" data-lang="de">Deine Rückmeldungen helfen uns, die Erkennungsmodelle und Katalog-Treffer stetig zu verfeinern.</p>
+            </div>
+            <a href="contact.html" class="bg-orange-600 text-white font-semibold px-5 py-3 rounded-xl hover:bg-orange-700 transition text-xs shadow-sm shadow-orange-200 shrink-0">
+                <span data-lang="en">Contact Developer &rarr;</span>
+                <span data-lang="de" class="hidden">Entwickler kontaktieren &rarr;</span>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-100 py-10 border-t border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-gray-500 text-xs text-center md:text-left max-w-md">
+                <div class="flex items-center justify-center md:justify-start gap-2 mb-1.5">
+                    <img src="Logo.png" alt="Garage Prime" class="w-5 h-5 object-contain rounded" onerror="this.style.display='none'">
+                    <span class="font-racing text-gray-900 tracking-wider">GARAGE PRIME</span>
+                </div>
+                &copy; <span id="year"></span> Garage Prime. Built with passion for collectors.<br>
+                <span class="text-[10px] text-gray-400">Hot Wheels is a registered trademark of Mattel, Inc. Garage Prime is an independent collector app.</span>
+            </div>
+            <div class="flex flex-wrap justify-center items-center gap-x-5 gap-y-2 text-xs">
+                <a href="index.html" class="text-gray-600 hover:text-gray-900 transition">Home</a>
+                <a href="story.html" class="text-gray-600 hover:text-gray-900 transition">The Story</a>
+                <a href="scanner-guide.html" class="text-orange-600 font-semibold">Scanner Guide</a>
+                <a href="faq.html" class="text-gray-600 hover:text-gray-900 transition">FAQ</a>
+                <a href="contact.html" class="text-gray-600 hover:text-gray-900 transition">Contact</a>
+                <a href="https://ko-fi.com/garageprime" target="_blank" class="text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 hover:bg-amber-100 transition font-medium">☕ Support</a>
+                <span class="text-gray-300 hidden md:inline">&bull;</span>
+                <a href="privacy.html" class="text-gray-600 hover:text-gray-900 transition">Privacy</a>
+                <a href="terms.html" class="text-gray-600 hover:text-gray-900 transition">Terms</a>
+                <a href="imprint.html" class="text-gray-600 hover:text-gray-900 transition">Imprint</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

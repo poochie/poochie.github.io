@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#F8F9FA]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Story | Garage Prime</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="Logo.png">
+    <link rel="apple-touch-icon" href="Logo.png">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Racing+Sans+One&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gpbg: '#F8F9FA',
+                        gporange: '#E64A00',
+                        gpcyan: '#0891B2',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        racing: ['"Racing Sans One"', 'cursive'],
+                    }
+                }
+            }
+        }
+        function setLanguage(lang) {
+            document.querySelectorAll('[data-lang]').forEach(el => {
+                if(el.getAttribute('data-lang') === lang) el.classList.remove('hidden');
+                else el.classList.add('hidden');
+            });
+            localStorage.setItem('gp_lang', lang);
+            const btnEn = document.getElementById('btn-en');
+            const btnDe = document.getElementById('btn-de');
+            if (btnEn) btnEn.className = lang === 'en' ? 'text-gray-900 font-bold cursor-pointer' : 'text-gray-400 hover:text-gray-900 transition cursor-pointer';
+            if (btnDe) btnDe.className = lang === 'de' ? 'text-gray-900 font-bold cursor-pointer' : 'text-gray-400 hover:text-gray-900 transition cursor-pointer';
+        }
+        function toggleMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+        document.addEventListener('DOMContentLoaded', () => setLanguage(localStorage.getItem('gp_lang') || 'en'));
+    </script>
+</head>
+<body class="text-gray-600 font-sans antialiased overflow-x-hidden w-full selection:bg-orange-100 selection:text-orange-900 bg-[#F8F9FA]">
+
+    <!-- NAVBAR -->
+    <nav class="fixed w-full z-40 bg-white/85 backdrop-blur-md border-b border-gray-200/70 transition-all duration-300 shadow-sm shadow-gray-100/50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="flex items-center gap-2.5 hover:opacity-90 transition">
+                    <img src="Logo.png" alt="Garage Prime Logo" class="w-7 h-7 object-contain rounded-md" onerror="this.style.display='none'">
+                    <span class="font-racing text-xl tracking-wider text-gray-900">GARAGE PRIME</span>
+                </a>
+            </div>
+            <div class="hidden md:flex items-center space-x-7">
+                <a href="index.html" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors" data-lang="en">Home</a>
+                <a href="index.html" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors hidden" data-lang="de">Startseite</a>
+                <a href="story.html" class="text-orange-600 font-semibold text-sm" data-lang="en">The Story</a>
+                <a href="story.html" class="text-orange-600 font-semibold text-sm hidden" data-lang="de">Die Story</a>
+                <a href="faq.html" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">FAQ</a>
+                <a href="contact.html" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors" data-lang="en">Contact</a>
+                <a href="contact.html" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors hidden" data-lang="de">Kontakt</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="flex gap-1.5 text-[11px] font-semibold bg-gray-100 px-2.5 py-1 rounded-lg border border-gray-200/80">
+                    <button id="btn-en" onclick="setLanguage('en')" class="transition">EN</button>
+                    <span class="text-gray-300">/</span>
+                    <button id="btn-de" onclick="setLanguage('de')" class="transition">DE</button>
+                </div>
+                <button onclick="toggleMenu()" class="md:hidden text-gray-600 hover:text-gray-900 p-1 focus:outline-none" aria-label="Toggle Navigation">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+        <!-- MOBILE MENU -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white/98 backdrop-blur-xl border-b border-gray-200 absolute w-full left-0 top-16 z-50 flex flex-col items-center py-5 space-y-4 shadow-xl">
+            <a href="index.html" onclick="toggleMenu()" class="text-sm font-medium text-gray-700 hover:text-gray-900" data-lang="en">Home</a>
+            <a href="index.html" onclick="toggleMenu()" class="text-sm font-medium text-gray-700 hover:text-gray-900 hidden" data-lang="de">Startseite</a>
+            <a href="story.html" onclick="toggleMenu()" class="text-sm font-medium text-orange-600 font-semibold" data-lang="en">The Story</a>
+            <a href="story.html" onclick="toggleMenu()" class="text-sm font-medium text-orange-600 font-semibold hidden" data-lang="de">Die Story</a>
+            <a href="faq.html" onclick="toggleMenu()" class="text-sm font-medium text-gray-700 hover:text-gray-900">FAQ</a>
+            <a href="contact.html" onclick="toggleMenu()" class="text-sm font-medium text-gray-700 hover:text-gray-900" data-lang="en">Contact</a>
+            <a href="contact.html" onclick="toggleMenu()" class="text-sm font-medium text-gray-700 hover:text-gray-900 hidden" data-lang="de">Kontakt</a>
+        </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <main class="max-w-3xl mx-auto px-4 pt-32 pb-20 min-h-screen">
+        <div class="text-center mb-12">
+            <span class="text-xs font-mono uppercase tracking-widest text-orange-700 bg-orange-50 border border-orange-200 px-3 py-1 rounded-full font-medium" data-lang="en">Origin & Mission</span>
+            <span class="text-xs font-mono uppercase tracking-widest text-orange-700 bg-orange-50 border border-orange-200 px-3 py-1 rounded-full font-medium hidden" data-lang="de">Hintergrund & Mission</span>
+            <h1 class="text-4xl sm:text-5xl font-racing text-gray-900 tracking-tight mt-3 mb-3 uppercase" data-lang="en">The Story Behind Garage Prime</h1>
+            <h1 class="text-4xl sm:text-5xl font-racing text-gray-900 tracking-tight mt-3 mb-3 uppercase hidden" data-lang="de">Die Geschichte hinter Garage Prime</h1>
+            <p class="text-sm text-gray-500 max-w-md mx-auto" data-lang="en">How a holiday family moment turned into a dedicated 1:64 collector companion.</p>
+            <p class="text-sm text-gray-500 max-w-md mx-auto hidden" data-lang="de">Wie aus einem Moment am Küchentisch ein Werkzeug für Sammler weltweit wurde.</p>
+        </div>
+
+        <div class="space-y-8 text-base leading-relaxed text-gray-700">
+            
+            <!-- SECTION 1: THE SPARK -->
+            <div class="bg-white rounded-2xl p-7 sm:p-8 border border-gray-200/80 shadow-sm">
+                <h2 class="text-xl font-bold text-gray-900 mb-3" data-lang="en">The Spark: Christmas 2025</h2>
+                <h2 class="text-xl font-bold text-gray-900 mb-3 hidden" data-lang="de">Der Funke: Weihnachten 2025</h2>
+                
+                <p class="mb-4" data-lang="en">It all started during the Christmas break of 2025. Like many great ideas, it was born out of a simple family moment. My sons have a huge passion for Hot Wheels—and honestly, I’ve caught the fever too. But my boys didn't just want to look at the cars; they wanted to know everything about them.</p>
+                <p class="mb-4 hidden" data-lang="de">Alles begann während der Weihnachtsferien 2025. Wie viele gute Ideen entstand sie aus einem einfachen Familienmoment. Meine Söhne haben eine riesige Leidenschaft für Hot Wheels – und ehrlich gesagt hat mich das Fieber auch gepackt. Aber meine Jungs wollten die Autos nicht nur ansehen; sie wollten alles darüber wissen.</p>
+                
+                <div class="bg-orange-50 border-l-4 border-orange-500 p-4 my-5 rounded-r-xl">
+                    <p class="m-0 text-orange-950 italic font-medium text-sm" data-lang="en">"Dad, how fast is this one? How much horsepower does it have? Which one would win in a race?"</p>
+                    <p class="m-0 text-orange-950 italic font-medium text-sm hidden" data-lang="de">"Papa, wie schnell ist das hier? Wie viel PS hat es? Welches würde bei einem Rennen gewinnen?"</p>
+                </div>
+                
+                <p data-lang="en">I knew a bit about cars, but I couldn't keep up with their endless curiosity. Instead of manually searching Google Lens for every single find, I thought: <em>"There must be a way to automate this."</em></p>
+                <p class="hidden" data-lang="de">Ich wusste ein bisschen was über Autos, konnte aber mit ihrer endlosen Neugier nicht mithalten. Anstatt jedes einzelne Auto mühsam per Google Lens zu suchen, dachte ich mir: <em>"Das muss sich doch automatisieren lassen."</em></p>
+            </div>
+
+            <!-- SECTION 2: FROM PROTOTYPE TO APP -->
+            <div class="bg-white rounded-2xl p-7 sm:p-8 border border-gray-200/80 shadow-sm">
+                <h2 class="text-xl font-bold text-gray-900 mb-3" data-lang="en">From Prototype to Passion Project</h2>
+                <h2 class="text-xl font-bold text-gray-900 mb-3 hidden" data-lang="de">Vom Prototyp zum Herzensprojekt</h2>
+                <p class="mb-3" data-lang="en">I decided to build a quick prototype to see if I could make it work. To my surprise, it did. My sons were thrilled and began using the prototype every single day. Seeing their excitement made me realize the massive potential of this idea. I wanted more, they wanted more—and suddenly, a small holiday project turned into a full-scale development journey.</p>
+                <p class="mb-3 hidden" data-lang="de">Ich beschloss, einen schnellen Prototyp zu bauen. Zu meiner Überraschung hat es funktioniert. Meine Söhne waren begeistert und nutzten die App jeden Tag. Als ich ihre Begeisterung sah, wurde mir das enorme Potenzial dieser Idee klar. Ich wollte mehr, sie wollten mehr – und plötzlich wurde aus einem kleinen Ferienprojekt eine ausgewachsene Entwicklungsreise.</p>
+            </div>
+
+            <!-- SECTION 3: CRAFT & HONESTY -->
+            <div class="bg-cyan-50/50 rounded-2xl p-7 sm:p-8 border border-cyan-200">
+                <h2 class="text-xl font-bold text-cyan-950 mb-3" data-lang="en">Built with Heart, Not in a Corporate Lab</h2>
+                <h2 class="text-xl font-bold text-cyan-950 mb-3 hidden" data-lang="de">Mit Herz gebaut, nicht in einem Konzernlabor</h2>
+                <p class="text-cyan-900/90 text-sm leading-relaxed mb-4" data-lang="en">
+                    I want to be transparent: I am not a giant tech corporation. This app is a private labor of love, crafted during spare time, late nights, and weekends. I had to learn an immense amount of technology to bring this vision to life. I act according to my best knowledge, listening closely to fellow collectors. Every feedback note and feature request directly shapes the future of Garage Prime.
+                </p>
+                <p class="text-cyan-900/90 text-sm leading-relaxed mb-4 hidden" data-lang="de">
+                    Ich möchte transparent sein: Hinter Garage Prime steht kein Konzern, sondern ein privates Herzensprojekt, das in meiner Freizeit, in späten Nächten und an Wochenenden entstanden ist. Ich habe unzählige Stunden investiert und lerne jeden Tag dazu. Jedes Feedback und jede Idee aus der Sammler-Community fließt direkt in die Weiterentwicklung ein.
+                </p>
+                <div class="pt-2">
+                    <a href="https://ko-fi.com/garageprime" target="_blank" class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-500 text-amber-950 font-bold px-4 py-2.5 rounded-xl text-xs shadow-sm transition">
+                        <span>☕</span>
+                        <span data-lang="en">Support on Ko-fi</span>
+                        <span data-lang="de" class="hidden">Auf Ko-fi unterstützen</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- SECTION 4: DEDICATION -->
+            <div class="bg-white rounded-2xl p-8 border border-gray-200/80 shadow-sm text-center">
+                <h2 class="text-xl font-bold text-gray-900 mb-3" data-lang="en">Dedicated to My Sons</h2>
+                <h2 class="text-xl font-bold text-gray-900 mb-3 hidden" data-lang="de">Meinen Söhnen gewidmet</h2>
+                
+                <p class="text-sm text-gray-600 mb-6 max-w-lg mx-auto leading-relaxed" data-lang="en">
+                    Above all, Garage Prime is dedicated to my three boys. It is built by a father for his family and for the global community of collectors. 
+                    I hope this app brings as much excitement to your daily hunts as it brings to our living room floor.
+                </p>
+                <p class="text-sm text-gray-600 mb-6 max-w-lg mx-auto leading-relaxed hidden" data-lang="de">
+                    Garage Prime ist in erster Linie meinen drei Jungs gewidmet. Entstanden aus der Begeisterung eines Vaters für seine Familie und für alle, die kleine Modellautos lieben. 
+                    Ich hoffe, diese App bereichert eure tägliche Jagd genauso wie unsere Momente am Teppich.
+                </p>
+                
+                <p class="font-racing text-3xl text-orange-600 tracking-wider uppercase" data-lang="en">Happy Hunting!</p>
+                <p class="font-racing text-3xl text-orange-600 tracking-wider uppercase hidden" data-lang="de">Gute Jagd!</p>
+                <p class="text-xs text-gray-400 mt-2 uppercase tracking-wider font-semibold" data-lang="en">&mdash; Creator of Garage Prime</p>
+                <p class="text-xs text-gray-400 mt-2 uppercase tracking-wider font-semibold hidden" data-lang="de">&mdash; Entwickler von Garage Prime</p>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-100 py-10 border-t border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-gray-500 text-xs text-center md:text-left max-w-md">
+                <div class="flex items-center justify-center md:justify-start gap-2 mb-1.5">
+                    <img src="Logo.png" alt="Garage Prime" class="w-5 h-5 object-contain rounded" onerror="this.style.display='none'">
+                    <span class="font-racing text-gray-900 tracking-wider">GARAGE PRIME</span>
+                </div>
+                &copy; <span id="year"></span> Garage Prime. Built with passion for collectors.
+            </div>
+            <div class="flex flex-wrap justify-center items-center gap-x-5 gap-y-2 text-xs">
+                <a href="index.html" class="text-gray-600 hover:text-gray-900 transition">Home</a>
+                <a href="story.html" class="text-orange-600 font-semibold">The Story</a>
+                <a href="faq.html" class="text-gray-600 hover:text-gray-900 transition">FAQ</a>
+                <a href="contact.html" class="text-gray-600 hover:text-gray-900 transition">Contact</a>
+                <a href="https://ko-fi.com/garageprime" target="_blank" class="text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 hover:bg-amber-100 transition font-medium">☕ Support</a>
+                <span class="text-gray-300 hidden md:inline">&bull;</span>
+                <a href="privacy.html" class="text-gray-600 hover:text-gray-900 transition">Privacy</a>
+                <a href="terms.html" class="text-gray-600 hover:text-gray-900 transition">Terms</a>
+                <a href="imprint.html" class="text-gray-600 hover:text-gray-900 transition">Imprint</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

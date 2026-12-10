@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#F8F9FA]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garage Prime | The 1:64 Collector Companion</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="Logo.png">
+    <link rel="apple-touch-icon" href="Logo.png">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Racing+Sans+One&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gpbg: '#F8F9FA',
+                        gppure: '#FFFFFF',
+                        gpdartext: '#111827',
+                        gpmuted: '#4B5563',
+                        gporange: '#E64A00',
+                        gporangelight: '#FFF2EB',
+                        gpcyan: '#0891B2',
+                        gpcyanlight: '#ECFEFF',
+                        gpyellow: '#D97706',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        racing: ['"Racing Sans One"', 'cursive'],
+                        mono: ['"Fira Code"', 'monospace'],
+                    },
+                    animation: {
+                        'float': 'float 5s ease-in-out infinite',
+                        'slide-in': 'slideIn 0.25s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        slideIn: {
+                            '0%': { transform: 'translateY(-10px) scale(0.98)', opacity: '0' },
+                            '100%': { transform: 'translateY(0) scale(1)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+
+        function setLanguage(lang) {
+            document.querySelectorAll('[data-lang]').forEach(el => {
+                if(el.getAttribute('data-lang') === lang) el.classList.remove('hidden');
+                else el.classList.add('hidden');
+            });
+            document.querySelectorAll('[data-placeholder-en]').forEach(el => {
+                el.placeholder = lang === 'de' ? el.getAttribute('data-placeholder-de') : el.getAttribute('data-placeholder-en');
+            });
+            localStorage.setItem('gp_lang', lang);
+            const btnEn = document.getElementById('btn-en');
+            const btnDe = document.getElementById('btn-de');
+            if (btnEn) btnEn.className = lang === 'en' ? 'text-gray-900 font-bold cursor-pointer' : 'text-gray-400 hover:text-gray-900 transition cursor-pointer';
+            if (btnDe) btnDe.className = lang === 'de' ? 'text-gray-900 font-bold cursor-pointer' : 'text-gray-400 hover:text-gray-900 transition cursor-pointer';
+
+        }
+
+        function toggleMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+        function toggleFeedback() { document.getElementById('feedback-modal').classList.toggle('hidden'); }
+
+        async function submitFeatureRequest(e) {
+            e.preventDefault();
+            if (document.getElementById('website-url-bot').value !== "") return;
+            const btn = document.getElementById('submit-btn');
+            btn.innerText = 'Sending...';
+            btn.disabled = true;
+
+            const name = document.getElementById('req-name').value;
+            const email = document.getElementById('req-email').value;
+            const msg = document.getElementById('req-msg').value;
+
+            const SUPABASE_URL = 'https://behaycailacyhlyrnorn.supabase.co'; 
+            const ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJlaGF5Y2FpbGFjeWhseXJub3JuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgzMTE0MDEsImV4cCI6MjA4Mzg4NzQwMX0.mg9OdDgYGQmsjGl307f7KBQEIEgcL1ukdyM6c2jmNLk'; 
+
+            try {
+                const response = await fetch(`${SUPABASE_URL}/rest/v1/tblfeaturerequests`, {
+                    method: 'POST',
+                    headers: { 'apikey': ANON_KEY, 'Authorization': `Bearer ${ANON_KEY}`, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+                    body: JSON.stringify({ name: name, email: email, message: msg })
+                });
+
+                if (response.ok) {
+                    document.getElementById('feature-form').classList.add('hidden');
+                    document.getElementById('success-msg').classList.remove('hidden');
+                } else { alert('Error sending request.'); }
+            } catch (err) { alert('Network error.'); } finally {
+                btn.innerText = 'Send';
+                btn.disabled = false;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const yr = document.getElementById('year');
+            if (yr) yr.textContent = new Date().getFullYear();
+            setLanguage(localStorage.getItem('gp_lang') || 'en');
+            const form = document.getElementById('feature-form');
+            if(form) form.addEventListener('submit', submitFeatureRequest);
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                        entry.target.classList.remove('opacity-0', 'translate-y-4');
+                    }
+                });
+            }, { threshold: 0.08 });
+
+            document.querySelectorAll('.animate-on-scroll').forEach((el) => {
+                el.classList.add('opacity-0', 'translate-y-4', 'transition-all', 'duration-500', 'ease-out');
+                observer.observe(el);
+            });
+        });
+    </script>
+</head>
+<body class="text-gray-600 font-sans antialiased overflow-x-hidden w-full selection:bg-orange-100 selection:text-orange-900 bg-[#F8F9FA]">
+
+    <!-- SUBTLE AIRY BACKGROUND PATTERN -->
+    <div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(#E5E7EB_1px,transparent_1px)] [background-size:20px_20px] opacity-60"></div>
+        <div class="absolute top-[-5%] left-1/2 -translate-x-1/2 w-[50rem] h-[25rem] bg-gradient-to-b from-orange-100/40 via-cyan-50/20 to-transparent rounded-full blur-[100px]"></div>
+    </div>
+
+    <!-- NAVBAR (CLEAN FROSTED LIGHT) -->
+    <nav class="fixed w-full z-40 bg-white/85 backdrop-blur-md border-b border-gray-200/70 transition-all duration-300 shadow-sm shadow-gray-100/50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="flex items-center gap-2.5 hover:opacity-90 transition">
+                    <img src="Logo.png" alt="Garage Prime Logo" class="w-7 h-7 object-contain rounded-md" onerror="this.style.display='none'">
+                    <span class="font-racing text-xl tracking-wider text-gray-900">GARAGE PRIME</span>
+                </a>
+            </div>
+            
+            <div class="hidden md:flex items-center space-x-7">
+                <a href="#features" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors" data-lang="en">What it does</a>
+                <a href="#features" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors hidden" data-lang="de">Funktionen</a>
+                <a href="story.html" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors" data-lang="en">The Story</a>
+                <a href="story.html" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors hidden" data-lang="de">Die Story</a>
+                <a href="scanner-guide.html" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">Scanner Guide</a>
+                <a href="faq.html" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">FAQ</a>
+                <a href="#roadmap" class="text-xs font-mono font-medium text-cyan-800 bg-cyan-50 border border-cyan-200/70 px-2.5 py-0.5 rounded-full">v2.0</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <div class="flex gap-1.5 text-[11px] font-semibold bg-gray-100 px-2.5 py-1 rounded-lg border border-gray-200/80">
+                    <button id="btn-en" onclick="setLanguage('en')" class="transition">EN</button>
+                    <span class="text-gray-300">/</span>
+                    <button id="btn-de" onclick="setLanguage('de')" class="transition">DE</button>
+                </div>
+                <button onclick="toggleMenu()" class="md:hidden text-gray-600 hover:text-gray-900 p-1 focus:outline-none" aria-label="Toggle Navigation">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- MOBILE MENU -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white/98 backdrop-blur-xl border-b border-gray-200 absolute w-full left-0 top-16 z-50 flex flex-col items-center py-5 space-y-4 shadow-xl">
+            <a href="#features" onclick="toggleMenu()" class="text-sm font-medium text-gray-700 hover:text-gray-900" data-lang="en">What it does</a>
+            <a href="#features" onclick="toggleMenu()" class="text-sm font-medium text-gray-700 hover:text-gray-900 hidden" data-lang="de">Funktionen</a>
+            <a href="story.html" onclick="toggleMenu()" class="text-sm font-medium text-gray-700 hover:text-gray-900" data-lang="en">The Story</a>
+            <a href="story.html" onclick="toggleMenu()" class="text-sm font-medium text-gray-700 hover:text-gray-900 hidden" data-lang="de">Die Story</a>
+            <a href="scanner-guide.html" onclick="toggleMenu()" class="text-sm font-medium text-gray-700 hover:text-gray-900">Scanner Guide</a>
+            <a href="faq.html" onclick="toggleMenu()" class="text-sm font-medium text-gray-700 hover:text-gray-900">FAQ</a>
+            <a href="#roadmap" onclick="toggleMenu()" class="text-xs font-mono font-medium text-cyan-800">v2.0 Roadmap</a>
+        </div>
+    </nav>
+
+    <!-- FLOATING FEATURE / FEEDBACK BUTTON -->
+    <div class="fixed top-20 right-4 z-40 flex flex-col items-end">
+        <button onclick="toggleFeedback()" class="bg-white/95 border border-gray-200/90 hover:border-orange-300 text-gray-700 hover:text-gray-900 rounded-full px-3.5 py-1.5 shadow-md hover:shadow-lg transition-all flex items-center gap-2 backdrop-blur-md">
+            <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+            <span class="text-xs font-medium" data-lang="en">Got an idea?</span>
+            <span class="text-xs font-medium hidden" data-lang="de">Idee / Feedback?</span>
+        </button>
+
+        <div id="feedback-modal" class="hidden bg-white border border-gray-200 shadow-2xl rounded-2xl w-80 p-5 mt-2 origin-top-right animate-slide-in">
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="font-bold text-gray-900 text-sm" data-lang="en">Direct Creator Feedback</h3>
+                <h3 class="font-bold text-gray-900 text-sm hidden" data-lang="de">Direktes Feedback an den Entwickler</h3>
+                <button onclick="toggleFeedback()" class="text-gray-400 hover:text-gray-600 transition">&times;</button>
+            </div>
+            <p class="text-xs text-gray-500 mb-4" data-lang="en">Garage Prime is an independent passion project. Your feedback shapes the app!</p>
+            <p class="text-xs text-gray-500 mb-4 hidden" data-lang="de">Garage Prime ist ein echtes Herzensprojekt. Dein Feedback gestaltet die App mit!</p>
+            <div id="success-msg" class="hidden text-center py-4">
+                <p class="font-bold text-cyan-800 text-sm" data-lang="en">Thank you!</p>
+                <p class="font-bold text-cyan-800 text-sm hidden" data-lang="de">Vielen Dank!</p>
+                <p class="text-xs text-gray-500 mt-1" data-lang="en">Your note was received.</p>
+                <p class="text-xs text-gray-500 mt-1 hidden" data-lang="de">Deine Nachricht ist angekommen.</p>
+            </div>
+            <form id="feature-form" class="space-y-3">
+                <div style="position: absolute; left: -5000px;" aria-hidden="true"><input type="text" id="website-url-bot"></div>
+                <input type="text" id="req-name" required placeholder="Your Name or Nickname" data-placeholder-en="Your Name or Nickname" data-placeholder-de="Dein Name oder Spitzname" class="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-xs text-gray-900 focus:border-orange-500 focus:bg-white outline-none transition">
+                <input type="email" id="req-email" placeholder="Email (optional)" data-placeholder-en="Email (optional)" data-placeholder-de="E-Mail (optional)" class="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-xs text-gray-900 focus:border-orange-500 focus:bg-white outline-none transition">
+                <textarea id="req-msg" required rows="3" placeholder="What should we add or improve?" data-placeholder-en="What should we add or improve?" data-placeholder-de="Was fehlt dir noch oder was können wir verbessern?" class="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-xs text-gray-900 focus:border-orange-500 focus:bg-white outline-none resize-none transition"></textarea>
+                <button type="submit" id="submit-btn" class="w-full bg-orange-600 text-white font-medium py-2 rounded-lg hover:bg-orange-700 transition text-xs shadow-sm shadow-orange-200">
+                    <span data-lang="en">Send Message</span>
+                    <span data-lang="de" class="hidden">Nachricht senden</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- HERO SECTION (AIRY, CLEAN & DIRECT) -->
+    <section class="pt-32 pb-16 px-4 max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-12 min-h-[80vh]">
+        <div class="lg:w-1/2 flex flex-col items-center lg:items-start text-center lg:text-left z-10 animate-on-scroll">
+            
+            <!-- MAKER BADGE -->
+            <a href="story.html" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 border border-orange-200/80 text-orange-900 text-xs hover:bg-orange-100/70 transition mb-6 group">
+                <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+                <span data-lang="en">Born at the kitchen table &bull; <span class="font-semibold text-orange-700 group-hover:underline">Read the Story &rarr;</span></span>
+                <span data-lang="de" class="hidden">Entstanden am Küchentisch &bull; <span class="font-semibold text-orange-700 group-hover:underline">Zur Entstehungsgeschichte &rarr;</span></span>
+            </a>
+            
+            <!-- HEADLINE -->
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-racing tracking-tight mb-5 leading-[1.1] uppercase text-gray-900" data-lang="en">
+                BUILT FOR THOSE WHO LOVE <span class="text-orange-600">1:64 CARS.</span>
+            </h1>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-racing tracking-tight mb-5 leading-[1.1] uppercase hidden" data-lang="de">
+                FÜR ALLE, DIE FÜR <span class="text-orange-600">1:64 AUTOS</span> BRENNEN.
+            </h1>
+            
+            <!-- SUBTITLE -->
+            <p class="text-base sm:text-lg text-gray-600 mb-8 leading-relaxed max-w-lg" data-lang="en">
+                A simple, beautiful digital companion for Hot Wheels & die-cast collectors. Scan carded or loose cars, avoid duplicate buys in stores, discover real horsepower, and compare specs side-by-side.
+            </p>
+            <p class="text-base sm:text-lg text-gray-600 mb-8 leading-relaxed max-w-lg hidden" data-lang="de">
+                Ein aufgeräumter digitaler Begleiter für Hot Wheels & Modellauto-Sammler. Scanne OVP oder lose Autos, vermeide versehentliche Doppelkäufe im Laden, entdecke echte PS-Werte und vergleiche Fahrzeugdaten nebeneinander.
+            </p>
+
+            <!-- CALL TO ACTIONS -->
+            <div class="flex flex-col sm:flex-row items-center gap-3 mb-6">
+                <a href="https://play.google.com/store/apps/details?id=com.garageprime.app" target="_blank" rel="noopener noreferrer" class="transition-transform hover:scale-102 inline-block">
+                    <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" class="h-13 shadow-sm rounded-lg">
+                </a>
+                <a href="#features" class="text-xs font-semibold text-gray-700 hover:text-gray-900 bg-white border border-gray-200 hover:border-gray-300 px-5 py-3 rounded-xl transition-all shadow-sm">
+                    <span data-lang="en">See Features &darr;</span>
+                    <span data-lang="de" class="hidden">Funktionen ansehen &darr;</span>
+                </a>
+            </div>
+
+            <div class="flex items-center gap-5 text-xs text-gray-500 font-mono">
+                <span>&bull; No subscriptions</span>
+                <span>&bull; Built by a collector</span>
+                <span>&bull; v2.0 Live</span>
+            </div>
+        </div>
+
+        <!-- REFINED, CLEAN APP SHOWCASE -->
+        <div class="lg:w-1/2 w-full flex justify-center items-center py-6">
+            <div class="relative max-w-sm sm:max-w-md w-full flex justify-center">
+                <!-- Soft Glow Behind Screen -->
+                <div class="absolute inset-0 bg-gradient-to-tr from-orange-200/40 to-cyan-200/40 rounded-full blur-2xl transform scale-90"></div>
+                
+                <!-- Main Clean Phone Mockup -->
+                <div class="relative z-10 animate-float">
+                    <img src="1.png" alt="Garage Prime Dashboard" class="w-56 sm:w-64 rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.12)] border-[6px] border-white bg-white" onerror="this.style.display='none'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STORY QUOTE BANNER -->
+    <section class="py-12 bg-white border-y border-gray-200/60">
+        <div class="max-w-3xl mx-auto px-4 text-center animate-on-scroll">
+            <span class="text-xs font-mono uppercase tracking-widest text-orange-600 font-semibold mb-2 block" data-lang="en">Origin</span>
+            <span class="text-xs font-mono uppercase tracking-widest text-orange-600 font-semibold mb-2 block hidden" data-lang="de">Entstehung</span>
+            <blockquote class="text-lg sm:text-xl text-gray-800 italic font-medium leading-relaxed mb-3">
+                <span data-lang="en">"Dad, how much horsepower does this one have? Which car is faster in a race?"</span>
+                <span data-lang="de" class="hidden">"Papa, wie viel PS hat der hier? Welches Auto würde bei einem Rennen gewinnen?"</span>
+            </blockquote>
+            <p class="text-xs text-gray-500 max-w-lg mx-auto mb-3" data-lang="en">
+                What started during Christmas 2025 to answer my sons' questions turned into a focused collector companion.
+            </p>
+            <p class="text-xs text-gray-500 max-w-lg mx-auto mb-3 hidden" data-lang="de">
+                Was an Weihnachten 2025 begann, um die Fragen meiner Söhne zu beantworten, ist heute eine App für echte Sammler.
+            </p>
+            <a href="story.html" class="inline-block text-xs font-semibold text-orange-600 hover:text-orange-700 hover:underline" data-lang="en">Read the full background story &rarr;</a>
+            <a href="story.html" class="inline-block text-xs font-semibold text-orange-600 hover:text-orange-700 hover:underline hidden" data-lang="de">Lies die ganze Hintergrundgeschichte &rarr;</a>
+        </div>
+    </section>
+
+    <!-- CORE FEATURES (LIGHT, AIRY CARDS) -->
+    <section id="features" class="py-20 bg-[#F8F9FA] relative z-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 animate-on-scroll">
+                <span class="text-xs font-mono uppercase tracking-widest text-cyan-800 bg-cyan-50 border border-cyan-200 px-3 py-1 rounded-full font-medium" data-lang="en">Practical & Focused</span>
+                <span class="text-xs font-mono uppercase tracking-widest text-cyan-800 bg-cyan-50 border border-cyan-200 px-3 py-1 rounded-full font-medium hidden" data-lang="de">Praktisch & Ehrlich</span>
+                <h2 class="font-racing text-3xl sm:text-4xl text-gray-900 tracking-wide mt-3" data-lang="en">WHAT THE APP ACTUALLY DOES</h2>
+                <h2 class="font-racing text-3xl sm:text-4xl text-gray-900 tracking-wide mt-3 hidden" data-lang="de">WAS DIE APP WIRKLICH KANN</h2>
+                <p class="text-sm text-gray-500 mt-2 max-w-md mx-auto" data-lang="en">Simple, dedicated tools designed for real collector moments.</p>
+                <p class="text-sm text-gray-500 mt-2 max-w-md mx-auto hidden" data-lang="de">Praktische Helfer für die Kasse, die Vitrine und den Küchentisch.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+                
+                <!-- 1. The Scanner -->
+                <div class="md:col-span-7 bg-white rounded-2xl p-7 lg:p-8 border border-gray-200/80 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:shadow-md transition-all animate-on-scroll flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-9 h-9 rounded-lg flex items-center justify-center text-cyan-700 bg-cyan-50 border border-cyan-100">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            </div>
+                            <a href="scanner-guide.html" class="text-xs font-semibold text-cyan-700 hover:text-cyan-900 bg-cyan-50 border border-cyan-200/80 px-3 py-1 rounded-full transition" data-lang="en">Scanner Guide &rarr;</a>
+                            <a href="scanner-guide.html" class="text-xs font-semibold text-cyan-700 hover:text-cyan-900 bg-cyan-50 border border-cyan-200/80 px-3 py-1 rounded-full transition hidden" data-lang="de">Zum Scanner-Guide &rarr;</a>
+                        </div>
+                        <span class="text-[11px] font-mono uppercase tracking-wider text-cyan-800 font-semibold" data-lang="en">4 Specialized Vision Engines + Live HUD</span>
+                        <span class="text-[11px] font-mono uppercase tracking-wider text-cyan-800 font-semibold hidden" data-lang="de">4 Spezial-Scanner + Echtzeit-Klassen-HUD</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-1 mb-2" data-lang="en">Point & Check Instantly (Online & 100% Offline)</h3>
+                        <h3 class="text-xl font-bold text-gray-900 mt-1 mb-2 hidden" data-lang="de">Draufhalten & Sofort Erkennen (Online & 100% Offline)</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6" data-lang="en">Choose the right engine for every situation: <strong>Gemma Live Scanner</strong> (100% offline NPU stream with live color-coded reticle tracking for Mainline, Silver Series, Premium & Treasure Hunts), <strong>Classic ML-Kit OCR</strong> for blister Toy-IDs, <strong>Batch Multi-Shot Queue</strong> for big unboxings, or <strong>Cloud Vision</strong> for loose showcase models & AI artwork.</p>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6 hidden" data-lang="de">Für jede Situation der perfekte Scanner: <strong>Gemma Live Scanner</strong> (100% offline mit Echtzeit-Klassen-HUD für Mainline, Silver Series, Premium & Treasure Hunts), <strong>Classic ML-Kit OCR</strong> für Blisterkarten & Toy-IDs, <strong>Batch Multi-Shot</strong> für große Unboxings oder <strong>Cloud Vision</strong> für lose Vitrinen-Modelle. Inklusive sofortiger <em>IN GARAGE / FEHLT</em> Warnung gegen Doppelkäufe!</p>
+                    </div>
+
+                    <div class="grid grid-cols-4 gap-2 pt-4 border-t border-gray-100 text-center">
+                        <div class="bg-gray-50 p-2 rounded-lg border border-gray-100">
+                            <div class="text-xs font-semibold text-gray-800">Gemma Live</div>
+                            <div class="text-[10px] text-gray-500">100% Offline HUD</div>
+                        </div>
+                        <div class="bg-gray-50 p-2 rounded-lg border border-gray-100">
+                            <div class="text-xs font-semibold text-gray-800">Classic OCR</div>
+                            <div class="text-[10px] text-gray-500">Blister Toy-ID</div>
+                        </div>
+                        <div class="bg-gray-50 p-2 rounded-lg border border-gray-100">
+                            <div class="text-xs font-semibold text-gray-800">Batch Queue</div>
+                            <div class="text-[10px] text-gray-500">Mass Unboxing</div>
+                        </div>
+                        <div class="bg-gray-50 p-2 rounded-lg border border-gray-100">
+                            <div class="text-xs font-semibold text-gray-800">Duplicate Shield</div>
+                            <div class="text-[10px] text-gray-500">In Garage Check</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Real Specs -->
+                <div class="md:col-span-5 bg-white rounded-2xl p-7 border border-gray-200/80 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:shadow-md transition-all animate-on-scroll delay-100 flex flex-col justify-between">
+                    <div>
+                        <div class="w-9 h-9 rounded-lg flex items-center justify-center mb-4 text-orange-600 bg-orange-50 border border-orange-100">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <span class="text-[11px] font-mono uppercase tracking-wider text-orange-700 font-semibold" data-lang="en">Car Trivia & Specs</span>
+                        <span class="text-[11px] font-mono uppercase tracking-wider text-orange-700 font-semibold hidden" data-lang="de">Echte Fahrzeugdaten</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-1 mb-2" data-lang="en">Real Specs for Toy Models</h3>
+                        <h3 class="text-xl font-bold text-gray-900 mt-1 mb-2 hidden" data-lang="de">Echte PS für kleine Flitzer</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed" data-lang="en">Every casting is paired with real-world automotive data: engine power (HP), displacement, 0-100 km/h acceleration, top speed, and curated historical facts.</p>
+                        <p class="text-gray-600 text-sm leading-relaxed hidden" data-lang="de">Jedes Modell wird mit Daten des realen Vorbilds verknüpft: Motorisierung, PS, Hubraum, Vmax und spannende Fakten für neugierige Sammler und Kinder.</p>
+                    </div>
+
+                    <div class="mt-5 pt-3 border-t border-gray-100 text-xs text-gray-500 font-mono">
+                        <span>HP &bull; Top Speed &bull; History</span>
+                    </div>
+                </div>
+
+                <!-- 3. Car Compare Mode -->
+                <div class="md:col-span-5 bg-white rounded-2xl p-7 border border-gray-200/80 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:shadow-md transition-all animate-on-scroll flex flex-col justify-between">
+                    <div>
+                        <div class="w-9 h-9 rounded-lg flex items-center justify-center mb-4 text-orange-600 bg-orange-50 border border-orange-100">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                        </div>
+                        <span class="text-[11px] font-mono uppercase tracking-wider text-orange-700 font-semibold" data-lang="en">Side-by-Side</span>
+                        <span class="text-[11px] font-mono uppercase tracking-wider text-orange-700 font-semibold hidden" data-lang="de">Direktvergleich</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-1 mb-2" data-lang="en">Car Compare</h3>
+                        <h3 class="text-xl font-bold text-gray-900 mt-1 mb-2 hidden" data-lang="de">Fahrzeug-Vergleich</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed" data-lang="en">Direct side-by-side spec comparison. Compare horsepower, weight, 0-100 acceleration, and top speed between any two models in your collection.</p>
+                        <p class="text-gray-600 text-sm leading-relaxed hidden" data-lang="de">Direkter Spezifikations-Vergleich. Vergleiche PS, Gewicht, Beschleunigung und Höchstgeschwindigkeit von beliebigen Modellen aus deiner Sammlung nebeneinander.</p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-gray-100 text-[11px] text-orange-700 font-mono">
+                        <span>Side-by-Side &bull; Compare Mode</span>
+                    </div>
+                </div>
+
+                <!-- 4. Case Mixes & Treasure Vault -->
+                <div class="md:col-span-7 bg-white rounded-2xl p-7 lg:p-8 border border-gray-200/80 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:shadow-md transition-all animate-on-scroll delay-100 flex flex-col justify-between">
+                    <div>
+                        <div class="w-9 h-9 rounded-lg flex items-center justify-center mb-4 text-cyan-700 bg-cyan-50 border border-cyan-100">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                        </div>
+                        <span class="text-[11px] font-mono uppercase tracking-wider text-cyan-800 font-semibold" data-lang="en">Checklists</span>
+                        <span class="text-[11px] font-mono uppercase tracking-wider text-cyan-800 font-semibold hidden" data-lang="de">Checklisten</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-1 mb-2" data-lang="en">Case A to Q & Treasure Vault</h3>
+                        <h3 class="text-xl font-bold text-gray-900 mt-1 mb-2 hidden" data-lang="de">Case A bis Q & Treasure Vault</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-5" data-lang="en">Know what to look for when fresh cases arrive at the store. Clean checklist filters for annual Mainline cases, Super Treasure Hunts ($TH), and regular Treasure Hunts.</p>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-5 hidden" data-lang="de">Wisse immer genau, welche Modelle in welchem Case (von A bis Q) stecken, sobald frische Kartons im Laden stehen. Inklusive Übersicht für Super Treasure Hunts ($TH).</p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 pt-3 border-t border-gray-100">
+                        <span class="px-2.5 py-1 bg-gray-50 border border-gray-200/80 rounded-md text-xs text-gray-700 font-mono">Case A&ndash;Q Mixes</span>
+                        <span class="px-2.5 py-1 bg-gray-50 border border-gray-200/80 rounded-md text-xs text-gray-700 font-mono">STH & TH Tracker</span>
+                        <span class="px-2.5 py-1 bg-gray-50 border border-gray-200/80 rounded-md text-xs text-gray-700 font-mono">Hunt Radar</span>
+                    </div>
+                </div>
+
+                <!-- 5. Ask The Experts (High-Level Card) -->
+                <div id="ask-the-experts" class="md:col-span-12 bg-white rounded-2xl p-7 lg:p-8 border border-gray-200/80 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:shadow-md transition-all animate-on-scroll flex flex-col justify-between">
+                    <div>
+                        <div class="w-9 h-9 rounded-lg flex items-center justify-center mb-4 text-orange-600 bg-orange-50 border border-orange-100">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+                        </div>
+                        <span class="text-[11px] font-mono uppercase tracking-wider text-orange-700 font-semibold" data-lang="en">Ask The Experts</span>
+                        <span class="text-[11px] font-mono uppercase tracking-wider text-orange-700 font-semibold hidden" data-lang="de">Ask The Experts</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-1 mb-2" data-lang="en">Chat with our VIP Collector Characters</h3>
+                        <h3 class="text-xl font-bold text-gray-900 mt-1 mb-2 hidden" data-lang="de">Chatte mit unseren VIP-Sammler-Charakteren</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-5" data-lang="en">
+                            Have a question about your collection? Chat directly with our tongue-in-cheek VIP characters. Ask them about your fastest or rarest cars, which models are still missing to complete a set, rough market values, or let them roast your garage with a wink.
+                        </p>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-5 hidden" data-lang="de">
+                            Fragen zu deiner Sammlung? Chatte direkt mit unseren augenzwinkernden VIP-Charakteren. Frag sie nach deinen stärksten oder seltensten Autos, fehlenden Modellen in einem Set, aktuellen Richtwerten oder hol dir ein humorvolles Urteil zu deiner Garage ab.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-3 border-t border-gray-100 text-xs font-mono text-gray-700">
+                        <span class="px-2.5 py-1 bg-gray-50 border border-gray-200/80 rounded-md">Garage Q&amp;A</span>
+                        <span class="px-2.5 py-1 bg-gray-50 border border-gray-200/80 rounded-md">Missing Set Check</span>
+                        <span class="px-2.5 py-1 bg-gray-50 border border-gray-200/80 rounded-md">Market Value Hints</span>
+                        <span class="px-2.5 py-1 bg-gray-50 border border-gray-200/80 rounded-md">Friendly Garage Roast</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- MAINLINE ALBUMS & EXPORT (CLEAN EDITORIAL) -->
+    <section class="py-16 bg-[#F8F9FA] border-t border-gray-200/60 relative z-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-2xl p-7 lg:p-10 border border-gray-200/80 shadow-sm flex flex-col lg:flex-row items-center justify-between gap-8">
+                <div class="lg:w-3/5">
+                    <span class="text-xs font-mono uppercase tracking-widest text-gray-500 bg-gray-100 px-3 py-1 rounded-full font-medium" data-lang="en">Print & Export</span>
+                    <span class="text-xs font-mono uppercase tracking-widest text-gray-500 bg-gray-100 px-3 py-1 rounded-full font-medium hidden" data-lang="de">Druck & Export</span>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-gray-900 mt-3 mb-3" data-lang="en">Mainline Albums & PDF Catalog</h3>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-gray-900 mt-3 mb-3 hidden" data-lang="de">Mainline-Alben & PDF-Katalog</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-5" data-lang="en">
+                        Keep track of your 1/250 yearly mainline collection progress with clean visual albums. Export your full garage as a printable, high-resolution PDF booklet whenever you want.
+                    </p>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-5 hidden" data-lang="de">
+                        Verfolge deinen jährlichen 1/250 Mainline-Fortschritt mit sauberen visuellen Alben. Exportiere deine gesamte Sammlung jederzeit als druckfertiges PDF-Katalogbuch für deine Unterlagen.
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-xs text-gray-700 font-mono">
+                        <span class="bg-gray-50 px-3 py-1 rounded-lg border border-gray-200">&check; 1/250 Yearly Matrix</span>
+                        <span class="bg-gray-50 px-3 py-1 rounded-lg border border-gray-200">&check; PDF Catalog Export</span>
+                        <span class="bg-gray-50 px-3 py-1 rounded-lg border border-gray-200">&check; Cloud Sync</span>
+                    </div>
+                </div>
+                <div class="lg:w-2/5 flex justify-center">
+                    <img src="7.jpg" alt="Mainline Album" class="w-56 sm:w-64 rounded-xl shadow-md border-2 border-gray-100" onerror="this.style.display='none'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRANSPARENT ROADMAP -->
+    <section id="roadmap" class="py-20 bg-white border-t border-gray-200/60 relative z-10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 animate-on-scroll">
+                <span class="text-xs font-mono uppercase tracking-widest text-cyan-800 bg-cyan-50 border border-cyan-200 px-3 py-1 rounded-full font-medium">Development Log</span>
+                <h2 class="font-racing text-3xl text-gray-900 tracking-wide mt-3" data-lang="en">WHAT'S NEW & WHAT'S NEXT</h2>
+                <h2 class="font-racing text-3xl text-gray-900 tracking-wide mt-3 hidden" data-lang="de">NEUERUNGEN & AUSBLICK</h2>
+                <p class="text-xs text-gray-500 mt-1" data-lang="en">Transparent updates directly from development.</p>
+                <p class="text-xs text-gray-500 mt-1 hidden" data-lang="de">Transparente Einblicke direkt aus der Entwicklung.</p>
+            </div>
+            
+            <div class="space-y-3">
+                <!-- NEW: Ask The Experts & Scanner HUD -->
+                <div class="flex items-start gap-4 bg-amber-50/50 p-5 rounded-xl border border-amber-200/80 animate-on-scroll">
+                    <div class="w-7 h-7 rounded-lg bg-orange-600 text-white font-bold flex items-center justify-center shrink-0 text-xs">
+                        &check;
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 mb-0.5">
+                            <h4 class="font-bold text-gray-900 text-sm" data-lang="en">Ask The Experts Chat & Upgraded Scanner HUD</h4>
+                            <h4 class="font-bold text-gray-900 text-sm hidden" data-lang="de">Ask The Experts Chat & Neues Scanner-HUD</h4>
+                            <span class="text-[10px] font-mono bg-orange-100 text-orange-800 px-2 py-0.5 rounded font-bold">NEW RELEASE</span>
+                        </div>
+                        <p class="text-xs text-gray-600" data-lang="en">Direct 1-on-1 chat with our VIP collector characters for garage insights, missing sets, and car trivia, plus an upgraded camera viewfinder that detects card series and ownership in real time.</p>
+                        <p class="text-xs text-gray-600 hidden" data-lang="de">Direkter 1-zu-1 Chat mit unseren VIP-Sammler-Charakteren rund um deine Garage, fehlende Sets und Auto-Fakten – plus neues Kamera-HUD mit Echtzeit-Serienerkennung und Duplikat-Check.</p>
+                    </div>
+                </div>
+
+                <!-- Live v2.0 -->
+                <div class="flex items-start gap-4 bg-cyan-50/40 p-5 rounded-xl border border-cyan-200/70 animate-on-scroll">
+                    <div class="w-7 h-7 rounded-lg bg-cyan-700 text-white font-bold flex items-center justify-center shrink-0 text-xs">
+                        &check;
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 mb-0.5">
+                            <h4 class="font-bold text-gray-900 text-sm" data-lang="en">Version 2.0 (Available Now)</h4>
+                            <h4 class="font-bold text-gray-900 text-sm hidden" data-lang="de">Version 2.0 (Jetzt Live)</h4>
+                            <span class="text-[10px] font-mono bg-cyan-100 text-cyan-800 px-2 py-0.5 rounded font-bold">CURRENT</span>
+                        </div>
+                        <p class="text-xs text-gray-600" data-lang="en">Major release featuring Case Mix explorer, Treasure Vault checklists, on-device OCR scanner, and side-by-side car comparison.</p>
+                        <p class="text-xs text-gray-600 hidden" data-lang="de">Großes Update mit Case-Mix Übersichten, Treasure Vault, On-Device OCR Scanner und Fahrzeug-Vergleich.</p>
+                    </div>
+                </div>
+
+                <!-- Live Feature: Collector Marketplace -->
+                <div class="flex items-start gap-4 bg-emerald-50/40 p-5 rounded-xl border border-emerald-200/70 animate-on-scroll delay-100">
+                    <div class="w-7 h-7 rounded-lg bg-emerald-600 text-white font-bold flex items-center justify-center shrink-0 text-xs">
+                        &check;
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 mb-0.5">
+                            <h4 class="font-bold text-gray-900 text-sm" data-lang="en">Collector Marketplace & Peer-to-Peer Barter</h4>
+                            <h4 class="font-bold text-gray-900 text-sm hidden" data-lang="de">Sammler-Marktplatz & Direkttausch</h4>
+                            <span class="text-[10px] font-mono bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-bold">LIVE</span>
+                        </div>
+                        <p class="text-xs text-gray-600" data-lang="en">Connect with verified collectors, propose 1-for-1 trades from your garage, match wishlists, and coordinate via encrypted trade chat.</p>
+                        <p class="text-xs text-gray-600 hidden" data-lang="de">Vernetze dich mit Sammlern, tausche doppelte Autos 1-zu-1 aus deiner Garage, gleiche Wunschlisten ab und chatte gebührenfrei.</p>
+                    </div>
+                </div>
+
+                <!-- Upcoming: Desktop Web App -->
+                <div class="flex items-start gap-4 bg-orange-50/40 p-5 rounded-xl border border-orange-200/80 border-dashed animate-on-scroll delay-200">
+                    <div class="w-7 h-7 rounded-lg bg-orange-600 text-white font-bold flex items-center justify-center shrink-0 text-xs">
+                        💻
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 mb-0.5">
+                            <h4 class="font-bold text-gray-900 text-sm" data-lang="en">Next: Full Desktop-Browser App</h4>
+                            <h4 class="font-bold text-gray-900 text-sm hidden" data-lang="de">Ausblick: Vollwertige Desktop-Browser App</h4>
+                            <span class="text-[10px] font-mono bg-orange-100 text-orange-800 px-2 py-0.5 rounded font-bold uppercase">In Development</span>
+                        </div>
+                        <p class="text-xs text-gray-600" data-lang="en">Manage your entire die-cast garage on the big screen! Curate your showcase, generate PDF binder exports, and trade directly in any browser with real-time cloud sync.</p>
+                        <p class="text-xs text-gray-600 hidden" data-lang="de">Verwalte deine gesamte Modellauto-Sammlung am großen Bildschirm! Sortiere deine Vitrine, erstelle PDF-Druckhefte und tausche direkt im Webbrowser mit Live-Cloud-Sync.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER (CLEAN LIGHT) -->
+    <footer class="bg-gray-100 py-10 border-t border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-gray-500 text-xs text-center md:text-left max-w-md">
+                <div class="flex items-center justify-center md:justify-start gap-2 mb-1.5">
+                    <img src="Logo.png" alt="Garage Prime" class="w-5 h-5 object-contain rounded" onerror="this.style.display='none'">
+                    <span class="font-racing text-gray-900 tracking-wider">GARAGE PRIME</span>
+                </div>
+                &copy; <span id="year"></span> Garage Prime. Built with passion for collectors.<br>
+                <span class="text-[10px] text-gray-400">Independent collector tool. Not affiliated with Mattel, Inc. Hot Wheels is a registered trademark of Mattel.</span>
+            </div>
+            
+            <div class="flex flex-wrap justify-center items-center gap-x-5 gap-y-2 text-xs">
+                <a href="story.html" class="text-gray-600 hover:text-gray-900 transition">The Story</a>
+                <a href="scanner-guide.html" class="text-gray-600 hover:text-gray-900 transition">Scanner Guide</a>
+                <a href="faq.html" class="text-gray-600 hover:text-gray-900 transition">FAQ</a>
+                <a href="contact.html" class="text-gray-600 hover:text-gray-900 transition">Contact</a>
+                <a href="https://ko-fi.com/garageprime" target="_blank" class="text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 hover:bg-amber-100 transition font-medium">☕ Support</a>
+                <span class="text-gray-300 hidden md:inline">&bull;</span>
+                <a href="privacy.html" class="text-gray-600 hover:text-gray-900 transition">Privacy</a>
+                <a href="terms.html" class="text-gray-600 hover:text-gray-900 transition">Terms</a>
+                <a href="imprint.html" class="text-gray-600 hover:text-gray-900 transition">Imprint</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

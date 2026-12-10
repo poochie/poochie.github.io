@@ -1,0 +1,58 @@
+[
+    {
+        "id":  "JPP50",
+        "name":  "Mercedes-Benz 300 SL",
+        "year":  "2026",
+        "series":  "Hot Wheels",
+        "glb":  "./models/JPP50.glb",
+        "added_at":  "2026-12-10"
+    },
+    {
+        "id":  "JNX91",
+        "name":  "\u002722 Ford Maverick Custom",
+        "year":  "2026",
+        "series":  "Hot Wheels",
+        "glb":  "./models/JNX91.glb",
+        "added_at":  "2026-12-10"
+    },
+    {
+        "id":  "JNY08",
+        "name":  "Mazda RX-7",
+        "year":  "2026",
+        "series":  "Hot Wheels",
+        "glb":  "./models/JNY08.glb",
+        "added_at":  "2026-12-10"
+    },
+    {
+        "id":  "JHW93",
+        "name":  "MTV \u002784 Corvette",
+        "year":  "2026",
+        "series":  "Pop Culture",
+        "glb":  "./models/JHW93.glb",
+        "added_at":  "2026-12-09"
+    },
+    {
+        "id":  "JJJ68",
+        "name":  "The Simpsons Family Car",
+        "year":  "2026",
+        "series":  "HW Screen Time",
+        "glb":  "./models/JJJ68.glb",
+        "added_at":  "2026-12-09"
+    },
+    {
+        "id":  "JJL68",
+        "name":  "Nissan Skyline 2000GT-R",
+        "year":  "2026",
+        "series":  "J-Imports",
+        "glb":  "./models/JJL68.glb",
+        "added_at":  "2026-12-07"
+    },
+    {
+        "id":  "JNY24",
+        "name":  "Nissan Patrol Custom",
+        "year":  "2026",
+        "series":  "HW Hot Trucks",
+        "glb":  "./models/JNY24.glb",
+        "added_at":  "2026-12-07"
+    }
+]

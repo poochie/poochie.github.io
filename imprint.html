@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#F8F9FA]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imprint & Legal Credits | Garage Prime</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="Logo.png">
+    <link rel="apple-touch-icon" href="Logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Racing+Sans+One&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gpbg: '#F8F9FA',
+                        gporange: '#E64A00',
+                        gpcyan: '#0891B2',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        racing: ['"Racing Sans One"', 'cursive'],
+                    }
+                }
+            }
+        }
+        function setLanguage(lang) {
+            document.querySelectorAll('[data-lang]').forEach(el => {
+                if(el.getAttribute('data-lang') === lang) el.classList.remove('hidden');
+                else el.classList.add('hidden');
+            });
+            localStorage.setItem('gp_lang', lang);
+            const btnEn = document.getElementById('btn-en');
+            const btnDe = document.getElementById('btn-de');
+            if (btnEn) btnEn.className = lang === 'en' ? 'text-gray-900 font-bold cursor-pointer' : 'text-gray-400 hover:text-gray-900 transition cursor-pointer';
+            if (btnDe) btnDe.className = lang === 'de' ? 'text-gray-900 font-bold cursor-pointer' : 'text-gray-400 hover:text-gray-900 transition cursor-pointer';
+        }
+        function toggleMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+        document.addEventListener('DOMContentLoaded', () => setLanguage(localStorage.getItem('gp_lang') || 'en'));
+    </script>
+</head>
+<body class="text-gray-600 font-sans antialiased overflow-x-hidden w-full selection:bg-orange-100 selection:text-orange-900 bg-[#F8F9FA]">
+
+    <!-- NAVBAR -->
+    <nav class="fixed w-full z-40 bg-white/85 backdrop-blur-md border-b border-gray-200/70 transition-all duration-300 shadow-sm shadow-gray-100/50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="flex items-center gap-2.5 hover:opacity-90 transition">
+                    <img src="Logo.png" alt="Garage Prime Logo" class="w-7 h-7 object-contain rounded-md" onerror="this.style.display='none'">
+                    <span class="font-racing text-xl tracking-wider text-gray-900">GARAGE PRIME</span>
+                </a>
+            </div>
+            <div class="hidden md:flex items-center space-x-7">
+                <a href="index.html" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors" data-lang="en">Home</a>
+                <a href="index.html" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors hidden" data-lang="de">Startseite</a>
+                <a href="story.html" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors" data-lang="en">The Story</a>
+                <a href="story.html" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors hidden" data-lang="de">Die Story</a>
+                <a href="faq.html" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">FAQ</a>
+                <a href="contact.html" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors" data-lang="en">Contact</a>
+                <a href="contact.html" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors hidden" data-lang="de">Kontakt</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="flex gap-1.5 text-[11px] font-semibold bg-gray-100 px-2.5 py-1 rounded-lg border border-gray-200/80">
+                    <button id="btn-en" onclick="setLanguage('en')" class="transition">EN</button>
+                    <span class="text-gray-300">/</span>
+                    <button id="btn-de" onclick="setLanguage('de')" class="transition">DE</button>
+                </div>
+                <button onclick="toggleMenu()" class="md:hidden text-gray-600 hover:text-gray-900 p-1 focus:outline-none" aria-label="Toggle Navigation">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+        <!-- MOBILE MENU -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white/98 backdrop-blur-xl border-b border-gray-200 absolute w-full left-0 top-16 z-50 flex flex-col items-center py-5 space-y-4 shadow-xl">
+            <a href="index.html" onclick="toggleMenu()" class="text-sm font-medium text-gray-700 hover:text-gray-900" data-lang="en">Home</a>
+            <a href="index.html" onclick="toggleMenu()" class="text-sm font-medium text-gray-700 hover:text-gray-900 hidden" data-lang="de">Startseite</a>
+            <a href="story.html" onclick="toggleMenu()" class="text-sm font-medium text-gray-700 hover:text-gray-900" data-lang="en">The Story</a>
+            <a href="story.html" onclick="toggleMenu()" class="text-sm font-medium text-gray-700 hover:text-gray-900 hidden" data-lang="de">Die Story</a>
+            <a href="faq.html" onclick="toggleMenu()" class="text-sm font-medium text-gray-700 hover:text-gray-900">FAQ</a>
+            <a href="contact.html" onclick="toggleMenu()" class="text-sm font-medium text-gray-700 hover:text-gray-900" data-lang="en">Contact</a>
+            <a href="contact.html" onclick="toggleMenu()" class="text-sm font-medium text-gray-700 hover:text-gray-900 hidden" data-lang="de">Kontakt</a>
+        </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <main class="max-w-4xl mx-auto px-4 pt-32 pb-20 min-h-screen">
+        <div class="mb-10">
+            <span class="text-xs font-mono uppercase tracking-widest text-orange-700 bg-orange-50 border border-orange-200 px-3 py-1 rounded-full font-medium" data-lang="en">Legal Notice & License Credits</span>
+            <span class="text-xs font-mono uppercase tracking-widest text-orange-700 bg-orange-50 border border-orange-200 px-3 py-1 rounded-full font-medium hidden" data-lang="de">Rechtliche Hinweise & Lizenzen</span>
+            <h1 class="text-4xl sm:text-5xl font-racing text-gray-900 tracking-tight mt-3 mb-2 uppercase" data-lang="en">Imprint / Legal Notice</h1>
+            <h1 class="text-4xl sm:text-5xl font-racing text-gray-900 tracking-tight mt-3 mb-2 uppercase hidden" data-lang="de">Impressum & Lizenzhinweise</h1>
+            <p class="text-xs font-mono text-gray-400" data-lang="en">Last Updated: September 2026 &bull; Garage Prime v2.0</p>
+            <p class="text-xs font-mono text-gray-400 hidden" data-lang="de">Zuletzt aktualisiert: September 2026 &bull; Garage Prime v2.0</p>
+        </div>
+
+        <div class="space-y-6 text-sm leading-relaxed text-gray-600">
+            
+            <!-- 1. PROVIDER -->
+            <div class="bg-white rounded-2xl p-7 border border-gray-200/80 shadow-sm">
+                <h2 class="text-lg font-bold text-gray-900 mb-2" data-lang="en">1. Operator & Contact</h2>
+                <h2 class="text-lg font-bold text-gray-900 mb-2 hidden" data-lang="de">1. Betreiber & Kontaktangaben</h2>
+                <p class="mb-3 text-xs text-gray-500" data-lang="en">Garage Prime is an independent collector software platform operated by:</p>
+                <p class="mb-3 text-xs text-gray-500 hidden" data-lang="de">Garage Prime ist eine unabhängige Sammler-Plattform, betrieben von:</p>
+                
+                <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 font-mono text-xs text-gray-800 space-y-1">
+                    <p class="font-bold text-gray-900">Garage Prime</p>
+                    <p class="pt-1">E-Mail: <a href="mailto:dev@garage-prime.com" class="text-orange-600 hover:underline">dev@garage-prime.com</a></p>
+                    <p>Web: <a href="https://garage-prime.com" class="text-orange-600 hover:underline">https://garage-prime.com</a></p>
+                </div>
+            </div>
+
+            <!-- 2. TRADEMARK NOMINATIVE FAIR USE & POP CULTURE HOMAGE -->
+            <div class="bg-white rounded-2xl p-7 border border-gray-200/80 shadow-sm">
+                <h2 class="text-lg font-bold text-gray-900 mb-2" data-lang="en">2. Trademark, Fair Use & Pop Culture Homage</h2>
+                <h2 class="text-lg font-bold text-gray-900 mb-2 hidden" data-lang="de">2. Markenrecht, Fair Use & Popkultur-Hommagen</h2>
+                
+                <div class="space-y-3">
+                    <p data-lang="en">
+                        <strong>"Hot Wheels"</strong>, <strong>"Matchbox"</strong>, and related logos, casting designations, packaging blister card art, and series names are registered trademarks of Mattel, Inc. 
+                        Garage Prime is an independent enthusiast application. It is <strong>not sponsored, endorsed, authorized, or affiliated with Mattel, Inc.</strong> in any manner.
+                    </p>
+                    <p class="hidden" data-lang="de">
+                        <strong>"Hot Wheels"</strong>, <strong>"Matchbox"</strong> sowie zugehörige Marken, Logos, Modellbezeichnungen und Verpackungsgrafiken sind eingetragene Warenzeichen von Mattel, Inc. 
+                        Garage Prime ist eine unabhängige Sammler-Applikation und steht in <strong>keinerlei geschäftlicher Verbindung zu Mattel, Inc.</strong> und wird von Mattel weder gesponsert noch autorisiert.
+                    </p>
+
+                    <p class="text-xs text-gray-500" data-lang="en">
+                        All automotive manufacturer brand names (e.g. Porsche, Nissan, Ford, Chevrolet, Toyota, BMW, Ferrari) referenced in vehicle specs or catalog descriptions belong to their respective trademark holders. They are used exclusively under nominative fair use for descriptive identification of physical scale models and their real-world vehicle counterparts.
+                    </p>
+                    <p class="text-xs text-gray-500 hidden" data-lang="de">
+                        Alle in der App genannten Automobilhersteller-Marken (z. B. Porsche, Nissan, Ford, Chevrolet, Toyota, BMW, Ferrari) sind Eigentum der jeweiligen Rechteinhaber. Ihre Nennung erfolgt ausschließlich zur sachlich beschreibenden Zuordnung der physischen Modellautos und ihrer realen Vorbilder.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 3. FICTIONAL PERSONAS & AI DISCLAIMER -->
+            <div class="bg-white rounded-2xl p-7 border border-gray-200/80 shadow-sm">
+                <h2 class="text-lg font-bold text-gray-900 mb-2" data-lang="en">3. Fictional Personas & AI Disclaimer</h2>
+                <h2 class="text-lg font-bold text-gray-900 mb-2 hidden" data-lang="de">3. Fiktive Persönlichkeiten & KI-Hinweis</h2>
+                <p class="mb-3 text-xs leading-relaxed" data-lang="en">
+                    All avatars, trivia quotes, and character personas displayed within Garage Prime are <strong>100% fictional, AI-generated artistic works</strong>. 
+                    Any resemblance to actual persons, living or deceased, automotive journalists, race drivers, public figures, or celebrities is purely coincidental. No real individual has endorsed, rated, or reviewed any model, car rating, or user collection.
+                </p>
+                <p class="mb-3 text-xs leading-relaxed hidden" data-lang="de">
+                    Sämtliche in Garage Prime vorkommenden Avatare, Trivia-Zitate und Charakter-Persönlichkeiten sind <strong>vollständig fiktive, KI-generierte künstlerische Werke</strong>. 
+                    Jegliche Ähnlichkeit mit realen lebenden oder verstorbenen Personen, Automobil-Journalisten, Rennfahrern oder Personen der Zeitgeschichte ist rein zufällig. Keine reale Person hat die in der App gezeigten Modelle, Daten oder Sammlungen bewertet oder gesponsert.
+                </p>
+            </div>
+
+            <!-- 4. SOURCES & LICENSES -->
+            <div class="bg-white rounded-2xl p-7 border border-gray-200/80 shadow-sm space-y-4">
+                <h2 class="text-lg font-bold text-gray-900" data-lang="en">4. Data, Map & Third-Party Licenses</h2>
+                <h2 class="text-lg font-bold text-gray-900 hidden" data-lang="de">4. Datenquellen, Karten- & Software-Lizenzen</h2>
+
+                <div class="border-t border-gray-100 pt-3">
+                    <h3 class="font-bold text-gray-800 text-xs uppercase tracking-wider mb-1" data-lang="en">A. Map Data (OpenStreetMap)</h3>
+                    <h3 class="font-bold text-gray-800 text-xs uppercase tracking-wider mb-1 hidden" data-lang="de">A. Kartendaten (OpenStreetMap)</h3>
+                    <p class="text-xs text-gray-600 leading-relaxed" data-lang="en">
+                        Interactive map tiles in the Global Hunt Radar are provided by <a href="https://www.openstreetmap.org/" target="_blank" class="text-cyan-800 underline font-medium">OpenStreetMap</a> contributors.
+                        Map data is licensed under the <strong>Open Data Commons Open Database License (ODbL)</strong>. Cartography tiles are licensed under Creative Commons Attribution-ShareAlike 2.0 (CC BY-SA).
+                    </p>
+                    <p class="text-xs text-gray-600 leading-relaxed hidden" data-lang="de">
+                        Die interaktiven Kartendarstellungen im Hunt-Radar nutzen Daten von <a href="https://www.openstreetmap.org/" target="_blank" class="text-cyan-800 underline font-medium">OpenStreetMap</a>-Mitwirkenden.
+                        Die Kartendaten unterliegen der <strong>Open Database License (ODbL)</strong>.
+                    </p>
+                </div>
+
+                <div class="border-t border-gray-100 pt-3">
+                    <h3 class="font-bold text-gray-800 text-xs uppercase tracking-wider mb-1" data-lang="en">B. Typography & Fonts</h3>
+                    <h3 class="font-bold text-gray-800 text-xs uppercase tracking-wider mb-1 hidden" data-lang="de">B. Typografie & Schriften</h3>
+                    <p class="text-xs text-gray-600 leading-relaxed" data-lang="en">
+                        Typography utilized across the website and app (Inter, Racing Sans One, Fira Code) is licensed under the <strong>SIL Open Font License (OFL 1.1)</strong>.
+                    </p>
+                    <p class="text-xs text-gray-600 leading-relaxed hidden" data-lang="de">
+                        Die genutzten Schriftarten (Inter, Racing Sans One, Fira Code) unterliegen der freien <strong>SIL Open Font License (OFL 1.1)</strong>.
+                    </p>
+                </div>
+
+                <div class="border-t border-gray-100 pt-3">
+                    <h3 class="font-bold text-gray-800 text-xs uppercase tracking-wider mb-1" data-lang="en">C. Reference Metadata & User Content</h3>
+                    <h3 class="font-bold text-gray-800 text-xs uppercase tracking-wider mb-1 hidden" data-lang="de">C. Referenz-Metadaten & Sammler-Fotos</h3>
+                    <p class="text-xs text-gray-600 leading-relaxed" data-lang="en">
+                        Casting release years, toy numbers, and historical trivia are compiled from public collector references including the <a href="https://hotwheels.fandom.com/" target="_blank" class="text-cyan-800 underline font-medium">Hot Wheels Wiki (Fandom)</a> (licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" class="text-cyan-800 underline font-medium">CC BY-SA 3.0</a>), Wikipedia, and curated community contributions. Custom car photos uploaded by users in their Maintenance Journal remain the intellectual property of the respective uploading user.
+                    </p>
+                    <p class="text-xs text-gray-600 leading-relaxed hidden" data-lang="de">
+                        Modelljahrgänge, Toy-Nummern und historische Fakten basieren auf öffentlich zugänglichen Sammler-Referenzen wie dem <a href="https://hotwheels.fandom.com/" target="_blank" class="text-cyan-800 underline font-medium">Hot Wheels Wiki (Fandom)</a> (lizenziert unter <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" class="text-cyan-800 underline font-medium">CC BY-SA 3.0</a>), Wikipedia und Community-Beiträgen. Von Nutzern hochgeladene eigene Vitrinen-Fotos verbleiben im Urheberrecht des jeweiligen Nutzers.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 5. PROJECT SUPPORT & VOLUNTARY DONATIONS -->
+            <div class="bg-white rounded-2xl p-7 border border-gray-200/80 shadow-sm">
+                <h2 class="text-lg font-bold text-gray-900 mb-2" data-lang="en">5. Community Support & "Ko-fi"</h2>
+                <h2 class="text-lg font-bold text-gray-900 mb-2 hidden" data-lang="de">5. Projekt-Unterstützung & "Ko-fi"</h2>
+                <p class="text-xs text-gray-600 leading-relaxed mb-2" data-lang="en">
+                    Garage Prime is developed as an independent community collector project. Voluntary tips and support contributions via platforms like <strong>Ko-fi</strong> (Ko-fi Labs Ltd.) are voluntary micro-donations used solely to help offset database hosting (Supabase), OCR compute, and server infrastructure costs. They do not constitute commercial sales, equity purchases, or fee-for-service contracts.
+                </p>
+                <p class="text-xs text-gray-600 leading-relaxed mb-2 hidden" data-lang="de">
+                    Garage Prime ist ein unabhängiges Sammlerprojekt. Freiwillige Unterstützungsbeiträge über Plattformen wie <strong>Ko-fi</strong> (Ko-fi Labs Ltd.) sind freiwillige Zuwendungen (Trinkgelder), die zweckgebunden zur Deckung laufender Server-, Hosting- (Supabase) und API-Kosten verwendet werden. Sie begründen keinen Anspruch auf Gegenleistung, Beteiligung oder kommerzielle Dienstleistungen.
+                </p>
+            </div>
+
+            <!-- 6. JURISDICTION -->
+            <div class="bg-white rounded-2xl p-7 border border-gray-200/80 shadow-sm">
+                <h2 class="text-lg font-bold text-gray-900 mb-2" data-lang="en">6. Applicable Law & Jurisdiction</h2>
+                <h2 class="text-lg font-bold text-gray-900 mb-2 hidden" data-lang="de">6. Anwendbares Recht & Gerichtsstand</h2>
+                <p class="text-xs text-gray-500" data-lang="en">
+                    This platform and any disputes arising from it are subject exclusively to Swiss law. The exclusive place of jurisdiction is Uster / Zurich, Switzerland.
+                </p>
+                <p class="text-xs text-gray-500 hidden" data-lang="de">
+                    Für dieses Angebot und alle daraus entstehenden Streitigkeiten gilt ausschließlich Schweizer Recht. Ausschließlicher Gerichtsstand ist Uster / Zürich, Schweiz.
+                </p>
+            </div>
+
+            <!-- 7. NOTICE & TAKEDOWN -->
+            <div class="bg-white rounded-2xl p-7 border border-gray-200/80 shadow-sm">
+                <h2 class="text-lg font-bold text-gray-900 mb-2" data-lang="en">7. Notice &amp; Takedown</h2>
+                <h2 class="text-lg font-bold text-gray-900 mb-2 hidden" data-lang="de">7. Rechteverletzungen melden (Notice &amp; Takedown)</h2>
+                <p class="text-xs text-gray-600 leading-relaxed" data-lang="en">
+                    Should any content, metadata, or image inadvertently infringe third-party rights, please notify <a href="mailto:dev@garage-prime.com" class="text-orange-600 hover:underline">dev@garage-prime.com</a> for immediate review and removal.
+                </p>
+                <p class="text-xs text-gray-600 leading-relaxed hidden" data-lang="de">
+                    Sollte ein Inhalt, Bild oder Datensatz versehentlich Rechte Dritter berühren, genügt eine kurze Mitteilung an <a href="mailto:dev@garage-prime.com" class="text-orange-600 hover:underline">dev@garage-prime.com</a> zur umgehenden Prüfung und Entfernung.
+                </p>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-100 py-10 border-t border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-gray-500 text-xs text-center md:text-left max-w-md">
+                <div class="flex items-center justify-center md:justify-start gap-2 mb-1.5">
+                    <img src="Logo.png" alt="Garage Prime" class="w-5 h-5 object-contain rounded" onerror="this.style.display='none'">
+                    <span class="font-racing text-gray-900 tracking-wider">GARAGE PRIME</span>
+                </div>
+                &copy; <span id="year"></span> Garage Prime. Built with passion for collectors.<br>
+                <span class="text-[10px] text-gray-400">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" class="underline">OpenStreetMap</a> contributors.</span>
+            </div>
+            <div class="flex flex-wrap justify-center items-center gap-x-5 gap-y-2 text-xs">
+                <a href="index.html" class="text-gray-600 hover:text-gray-900 transition">Home</a>
+                <a href="story.html" class="text-gray-600 hover:text-gray-900 transition">The Story</a>
+                <a href="faq.html" class="text-gray-600 hover:text-gray-900 transition">FAQ</a>
+                <a href="contact.html" class="text-gray-600 hover:text-gray-900 transition">Contact</a>
+                <a href="https://ko-fi.com/garageprime" target="_blank" class="text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 hover:bg-amber-100 transition font-medium">☕ Support</a>
+                <span class="text-gray-300 hidden md:inline">&bull;</span>
+                <a href="privacy.html" class="text-gray-600 hover:text-gray-900 transition">Privacy</a>
+                <a href="terms.html" class="text-gray-600 hover:text-gray-900 transition">Terms</a>
+                <a href="imprint.html" class="text-orange-600 font-semibold">Imprint</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
