@@ -1,5 +1,29 @@
 [
     {
+        "id":  "BK029",
+        "name":  "\u002787 Buick Regal GNX",
+        "year":  "2026",
+        "series":  "Hot Wheels",
+        "glb":  "./models/BK029.glb",
+        "added_at":  "2026-12-11"
+    },
+    {
+        "id":  "HCM79",
+        "name":  "DMC DeLorean",
+        "year":  "2026",
+        "series":  "Hot Wheels",
+        "glb":  "./models/HCM79.glb",
+        "added_at":  "2026-12-11"
+    },
+    {
+        "id":  "DWJ77",
+        "name":  "Back to the Future - 1955",
+        "year":  "2026",
+        "series":  "Hot Wheels",
+        "glb":  "./models/DWJ77.glb",
+        "added_at":  "2026-12-11"
+    },
+    {
         "id":  "JPP50",
         "name":  "Mercedes-Benz 300 SL",
         "year":  "2026",
