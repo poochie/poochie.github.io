@@ -1,5 +1,13 @@
 [
     {
+        "id":  "UPLOAD_1796994145945",
+        "name":  "BMW-M135i-LCI-03s",
+        "year":  "2026",
+        "series":  "Hot Wheels",
+        "glb":  "./models/UPLOAD_1796994145945.glb",
+        "added_at":  "2026-12-12"
+    },
+    {
         "id":  "BK029",
         "name":  "\u002787 Buick Regal GNX",
         "year":  "2026",
