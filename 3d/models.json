@@ -1,5 +1,13 @@
 [
     {
+        "id":  "JJK64",
+        "name":  "\u002767 Pontiac Firebird 400",
+        "year":  "2026",
+        "series":  "Hot Wheels",
+        "glb":  "./models/JJK64.glb",
+        "added_at":  "2026-12-12"
+    },
+    {
         "id":  "JNY08",
         "name":  "Mazda RX-7",
         "year":  "2026",
