@@ -1,5 +1,13 @@
 [
     {
+        "id":  "JNY08",
+        "name":  "Mazda RX-7",
+        "year":  "2026",
+        "series":  "Hot Wheels",
+        "glb":  "./models/JNY08.glb",
+        "added_at":  "2026-12-12"
+    },
+    {
         "id":  "UPLOAD_1796994145945",
         "name":  "BMW-M135i-LCI-03s",
         "year":  "2026",
@@ -45,14 +53,6 @@
         "year":  "2026",
         "series":  "Hot Wheels",
         "glb":  "./models/JNX91.glb",
-        "added_at":  "2026-12-10"
-    },
-    {
-        "id":  "JNY08",
-        "name":  "Mazda RX-7",
-        "year":  "2026",
-        "series":  "Hot Wheels",
-        "glb":  "./models/JNY08.glb",
         "added_at":  "2026-12-10"
     },
     {
