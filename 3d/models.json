@@ -1,5 +1,13 @@
 [
     {
+        "id":  "JNW39",
+        "name":  "Custom \u002768 Camaro 🧱",
+        "year":  "2026",
+        "series":  "Hot Wheels",
+        "glb":  "./models/JNW39.glb",
+        "added_at":  "2026-12-20"
+    },
+    {
         "id":  "JJH99",
         "name":  "\u002717 Pagani Huayra Roadster",
         "year":  "2026",
