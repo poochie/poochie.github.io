@@ -1,5 +1,13 @@
 [
     {
+        "id":  "JJH99",
+        "name":  "\u002717 Pagani Huayra Roadster",
+        "year":  "2026",
+        "series":  "Hot Wheels",
+        "glb":  "./models/JJH99.glb",
+        "added_at":  "2026-12-20"
+    },
+    {
         "id":  "JJL86",
         "name":  "1985 HONDA CR-X",
         "year":  "2026",
