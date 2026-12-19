@@ -1,5 +1,13 @@
 [
     {
+        "id":  "JJK50",
+        "name":  "\u002796 Dodge Viper GTS",
+        "year":  "2026",
+        "series":  "Hot Wheels",
+        "glb":  "./models/JJK50.glb",
+        "added_at":  "2026-12-20"
+    },
+    {
         "id":  "6972_7",
         "name":  "Porsche 917",
         "year":  "2026",
