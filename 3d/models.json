@@ -1,5 +1,13 @@
 [
     {
+        "id":  "JPP80",
+        "name":  "BMW Z4 M Motorsport",
+        "year":  "2026",
+        "series":  "Hot Wheels",
+        "glb":  "./models/JPP80.glb",
+        "added_at":  "2026-12-20"
+    },
+    {
         "id":  "JNW39",
         "name":  "Custom \u002768 Camaro 🧱",
         "year":  "2026",
