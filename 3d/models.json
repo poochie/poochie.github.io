@@ -1,5 +1,13 @@
 [
     {
+        "id":  "FLC25",
+        "name":  "Mazda 787B",
+        "year":  "2026",
+        "series":  "Hot Wheels",
+        "glb":  "./models/FLC25.glb",
+        "added_at":  "2026-12-20"
+    },
+    {
         "id":  "JJK50",
         "name":  "\u002796 Dodge Viper GTS",
         "year":  "2026",
