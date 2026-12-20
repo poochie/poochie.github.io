@@ -1,5 +1,13 @@
 [
     {
+        "id":  "JPM47",
+        "name":  "Hot Wheels RLC Exclusive Datsun 240Z - Standard OR Chase Variant (Randomized)",
+        "year":  "2026",
+        "series":  "Hot Wheels",
+        "glb":  "./models/JPM47.glb",
+        "added_at":  "2026-12-20"
+    },
+    {
         "id":  "FLC25",
         "name":  "Mazda 787B",
         "year":  "2026",
