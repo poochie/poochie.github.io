@@ -1,5 +1,13 @@
 [
     {
+        "id":  "MM051",
+        "name":  "Ferrari Ferrari F40 Competizione",
+        "year":  "2026",
+        "series":  "Hot Wheels",
+        "glb":  "./models/MM051.glb",
+        "added_at":  "2026-12-20"
+    },
+    {
         "id":  "JPM47",
         "name":  "Hot Wheels RLC Exclusive Datsun 240Z - Standard OR Chase Variant (Randomized)",
         "year":  "2026",
