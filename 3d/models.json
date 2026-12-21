@@ -1,5 +1,13 @@
 [
     {
+        "id":  "JNY51",
+        "name":  "Fiat Beast of Turin",
+        "year":  "2026",
+        "series":  "Hot Wheels",
+        "glb":  "./models/JNY51.glb",
+        "added_at":  "2026-12-21"
+    },
+    {
         "id":  "JNX36",
         "name":  "Tyco Turbo Hopper",
         "year":  "2026",
