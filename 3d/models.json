@@ -1,5 +1,13 @@
 [
     {
+        "id":  "JNY39",
+        "name":  "1971 Nissan Skyline H/T 2000 GT-R",
+        "year":  "2026",
+        "series":  "Hot Wheels",
+        "glb":  "./models/JNY39.glb",
+        "added_at":  "2026-12-22"
+    },
+    {
         "id":  "JNY70",
         "name":  "Custom 2020 Honda e",
         "year":  "2026",
