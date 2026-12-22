@@ -1,5 +1,13 @@
 [
     {
+        "id":  "JRP33",
+        "name":  "Custom GMC Panel Van",
+        "year":  "2026",
+        "series":  "Hot Wheels",
+        "glb":  "./models/JRP33.glb",
+        "added_at":  "2026-12-22"
+    },
+    {
         "id":  "JNY39",
         "name":  "1971 Nissan Skyline H/T 2000 GT-R",
         "year":  "2026",
