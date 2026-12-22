@@ -1,5 +1,13 @@
 [
     {
+        "id":  "NN123",
+        "name":  "BMW 507",
+        "year":  "2026",
+        "series":  "Hot Wheels",
+        "glb":  "./models/NN123.glb",
+        "added_at":  "2026-12-22"
+    },
+    {
         "id":  "JRP33",
         "name":  "Custom GMC Panel Van",
         "year":  "2026",
