@@ -1,5 +1,13 @@
 [
     {
+        "id":  "JNY29",
+        "name":  "Aston Martin DB5 Safari Edition",
+        "year":  "2026",
+        "series":  "Hot Wheels",
+        "glb":  "./models/JNY29.glb",
+        "added_at":  "2026-12-24"
+    },
+    {
         "id":  "JNY51",
         "name":  "Fiat Beast of Turin",
         "year":  "2026",
