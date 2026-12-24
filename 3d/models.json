@@ -1,5 +1,13 @@
 [
     {
+        "id":  "JNY51",
+        "name":  "Fiat Beast of Turin",
+        "year":  "2026",
+        "series":  "Hot Wheels",
+        "glb":  "./models/JNY51.glb",
+        "added_at":  "2026-12-24"
+    },
+    {
         "id":  "JTG67",
         "name":  "2001 BMW M3 GTR",
         "year":  "2026",
@@ -45,14 +53,6 @@
         "year":  "2026",
         "series":  "Hot Wheels",
         "glb":  "./models/JNY70.glb",
-        "added_at":  "2026-12-21"
-    },
-    {
-        "id":  "JNY51",
-        "name":  "Fiat Beast of Turin",
-        "year":  "2026",
-        "series":  "Hot Wheels",
-        "glb":  "./models/JNY51.glb",
         "added_at":  "2026-12-21"
     },
     {
