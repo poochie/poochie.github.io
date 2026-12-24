@@ -1,5 +1,13 @@
 [
     {
+        "id":  "JTG67",
+        "name":  "2001 BMW M3 GTR",
+        "year":  "2026",
+        "series":  "Hot Wheels",
+        "glb":  "./models/JTG67.glb",
+        "added_at":  "2026-12-24"
+    },
+    {
         "id":  "JPD11",
         "name":  "High-Tail Chaser",
         "year":  "2026",
