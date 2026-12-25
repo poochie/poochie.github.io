@@ -1,5 +1,13 @@
 [
     {
+        "id":  "JJK65",
+        "name":  "Hot Wheels McMURTRY SPÉIRLING",
+        "year":  "2026",
+        "series":  "Hot Wheels",
+        "glb":  "./models/JJK65.glb",
+        "added_at":  "2026-12-25"
+    },
+    {
         "id":  "JNY29",
         "name":  "Aston Martin DB5 Safari Edition",
         "year":  "2026",
